@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Crypto Insider MM — Economic Calendar</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js" crossorigin="anonymous"></script>
+  <style>
+    html,body,#root{height:100%;margin:0;padding:0;background:#0f0f1a}
+    *{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    ::-webkit-scrollbar{width:4px;height:4px}
+    /* ── LIGHT THEME ── */
+    body.light-mode { background:#f0f2f8 !important; color:#1e293b !important; }
+    body.light-mode #root { background:#f0f2f8; }
+    body.light-mode #app-root { background:#f0f2f8 !important; }
+
+    /* Topbar */
+    body.light-mode .topbar { background:#ffffff !important; border-color:#e2e8f0 !important; }
+    body.light-mode .topbar span, body.light-mode .topbar div { color:#1e293b !important; }
+    body.light-mode .topbar .btn { color:#334155 !important; background:#f1f5f9 !important; border-color:#e2e8f0 !important; }
+
+    /* Sidebar */
+    body.light-mode .sidebar { background:#ffffff !important; border-color:#e2e8f0 !important; }
+    body.light-mode .sidebar * { color:#334155 !important; }
+
+    /* Calendar grid */
+    body.light-mode .mcday { color:#334155 !important; }
+    body.light-mode .row:hover { background:#f1f5f9 !important; }
+
+    /* All text globally in light mode */
+    body.light-mode * {
+      color: #1e293b;
+      border-color: #e2e8f0;
+    }
+    /* Preserve colored/accent elements */
+    body.light-mode [style*="color:#f7931a"], body.light-mode [style*='color:#f7931a'] { color:#c05c00 !important; }
+    body.light-mode [style*="color:#22c55e"], body.light-mode [style*='color:#22c55e'] { color:#15803d !important; }
+    body.light-mode [style*="color:#ef4444"], body.light-mode [style*='color:#ef4444'] { color:#dc2626 !important; }
+    body.light-mode [style*="color:#60a5fa"], body.light-mode [style*='color:#60a5fa'] { color:#2563eb !important; }
+    body.light-mode [style*="color:#a78bfa"], body.light-mode [style*='color:#a78bfa'] { color:#7c3aed !important; }
+    body.light-mode [style*="color:#38bdf8"], body.light-mode [style*='color:#38bdf8'] { color:#0284c7 !important; }
+    body.light-mode [style*="color:#fbbf24"], body.light-mode [style*='color:#fbbf24'] { color:#b45309 !important; }
+
+    /* Calendar cell backgrounds */
+    body.light-mode [style*="background:#0d0d1f"], body.light-mode [style*="background:#0f0f1a"],
+    body.light-mode [style*="background:#16163a"], body.light-mode [style*="background:#1a1a2e"],
+    body.light-mode [style*="background:#111122"], body.light-mode [style*="background:#0d0d18"] {
+      background: #ffffff !important;
+    }
+    body.light-mode [style*="background:#ffffff08"],body.light-mode [style*="background:#ffffff0e"],
+    body.light-mode [style*="background:#ffffff10"],body.light-mode [style*="background:#ffffff12"],
+    body.light-mode [style*="background:#ffffff15"],body.light-mode [style*="background:#ffffff18"],
+    body.light-mode [style*="background:#ffffff20"],body.light-mode [style*="background:#ffffff22"] {
+      background: #f1f5f9 !important;
+    }
+
+    /* Ticker bar */
+    body.light-mode #ticker-bar { background:#f8fafc !important; border-color:#e2e8f0 !important; }
+
+    /* Event pills - keep their colors, just darken text */
+    body.light-mode [style*="background:#ff6b35"], body.light-mode [style*="background:#a78bfa"],
+    body.light-mode [style*="background:#38bdf8"], body.light-mode [style*="background:#fbbf24"],
+    body.light-mode [style*="background:#34d399"], body.light-mode [style*="background:#f472b6"] {
+      color:#fff !important;
+    }
+
+    /* Semi-transparent whites → darks */
+    body.light-mode [style*="color:#ffffff"] { color: #334155 !important; }
+    body.light-mode [style*="color:#fff"] { color: #334155 !important; }
+    body.light-mode [style*="color:white"] { color: #334155 !important; }
+
+    /* Buttons */
+    body.light-mode button { color:#334155 !important; }
+    body.light-mode button[style*="color:#fff"] { color:#fff !important; }
+
+    /* Scrollbar */
+    body.light-mode ::-webkit-scrollbar-track { background:#f1f5f9; }
+    body.light-mode ::-webkit-scrollbar-thumb { background:#cbd5e1; }
+
+    /* External component overrides */
+    body.light-mode .ticker-section { background:#f8fafc !important; border-color:#e2e8f0 !important; }
+    body.light-mode .ticker-section * { color:#334155 !important; }
+    body.light-mode [style*="background:#0a0a14"] { background:#f8fafc !important; }
+    body.light-mode [style*="background:#1a1a2e"] { background:#ffffff !important; }
+    body.light-mode [style*="background:#16163a"] { background:#ffffff !important; }
+    body.light-mode [style*="background:#0d0d18"] { background:#ffffff !important; }
+    body.light-mode [style*="background:#0f0f1a"] { background:#f0f2f8 !important; }
+    body.light-mode [style*="background:#111120"] { background:#f8fafc !important; }
+    body.light-mode [style*="background:#0d0d1f"] { background:#ffffff !important; }
+    body.light-mode [style*="border-bottom:1px solid #2a2a45"],
+    body.light-mode [style*="borderBottom: 1px solid rgb(42, 42, 69)"] { border-color:#e2e8f0 !important; }
+    body.light-mode [style*="border-right:1px solid #2a2a45"],
+    body.light-mode [style*="border:1px solid #2a2a45"] { border-color:#e2e8f0 !important; }
+    body.light-mode [style*="color:#ffffffaa"] { color:#475569 !important; }
+    body.light-mode [style*="color:#ffffff70"] { color:#64748b !important; }
+    body.light-mode [style*="color:#ffffff60"] { color:#64748b !important; }
+    body.light-mode [style*="color:#ffffff50"] { color:#94a3b8 !important; }
+    body.light-mode [style*="color:#ffffff40"] { color:#94a3b8 !important; }
+    body.light-mode [style*="color:#ffffff35"] { color:#cbd5e1 !important; }
+    body.light-mode [style*="color:#ffffff30"] { color:#cbd5e1 !important; }
+    body.light-mode [style*="color:#ffffff25"] { color:#e2e8f0 !important; }
+    body.light-mode [style*="color:#ffffff20"] { color:#e2e8f0 !important; }
+    body.light-mode [style*="color:#ffffff15"] { color:#f1f5f9 !important; }
+    body.light-mode [style*="color:#fff"] { color:#1e293b !important; }
+    body.light-mode [style*="color: rgb(255"] { color:#1e293b !important; }
+    /* ── PRICE ALARM PULSE ── */
+    @keyframes alarmPulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.4)} 50%{box-shadow:0 0 0 12px rgba(239,68,68,0)} }
+    .alarm-pulse { animation: alarmPulse 1s infinite; }
+    /* ── REMINDER POPUP ── */
+    @keyframes slideDown { from{transform:translateY(-80px);opacity:0} to{transform:translateY(0);opacity:1} }
+    .reminder-popup { animation: slideDown 0.4s ease; }
+
+    ::-webkit-scrollbar-track{background:transparent}
+    ::-webkit-scrollbar-thumb{background:#ffffff18;border-radius:4px}
+    .cal-grid{border:1px solid rgba(255,255,255,0.10);border-radius:4px;overflow:hidden;}
+    .btn:active{opacity:.7}
+    .row:active{background:#ffffff08!important}
+    .mcday:active{background:#ffffff18!important;border-radius:50%}
+    .evcell:active{filter:brightness(1.2)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+    @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    @keyframes copypop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+    .fadeUp{animation:fadeUp .25s cubic-bezier(.16,1,.3,1)}
+    .fadeIn{animation:fadeIn .2s ease}
+    .spin{animation:spin .7s linear infinite;display:inline-block}
+    .hot{animation:pulse 1.8s ease-in-out infinite}
+    .ticker-inner{display:flex;animation:scroll 50s linear infinite;width:max-content}
+    .ticker-inner:hover{animation-play-state:paused}
+    .ticker-wrap{overflow:hidden;width:100%}
+    .copypop{animation:copypop .25s ease}
+    /* Calendar grid visibility */
+    .cal-cell{border-right:1px solid rgba(255,255,255,0.10)!important;border-bottom:1px solid rgba(255,255,255,0.10)!important;}
+    .cal-header{border-bottom:1px solid rgba(255,255,255,0.15)!important;}
+    .rtab{background:none;border:none;cursor:pointer;font-size:11px;font-weight:600;padding:4px 10px;border-radius:5px;color:#ffffff55;transition:all .15s}
+    .rtab:hover{background:#ffffff12;color:#fff}
+    .rtab.active{background:#ffffff20;color:#fff}
+    textarea{resize:none;outline:none;border:none;font-family:inherit}
+  
+    /* ══ MOBILE RESPONSIVE ══ */
+    @media(max-width:768px){
+      /* Topbar: hide secondary items */
+      .topbar { padding:5px 10px !important; gap:4px !important; flex-wrap:nowrap !important; }
+      .topbar-brand-text,.topbar-refresh,.topbar-btc,.topbar-theme,.topbar-alarm,.topbar-fng,.topbar-tabs,.topbar-nav { display:none !important; }
+
+      /* Ticker */
+      .ticker-section { display:none !important; }
+
+      /* Layout */
+      .main-layout { flex-direction:column !important; }
+
+      /* Sidebar: slide-in drawer */
+      .sidebar {
+        position:fixed !important; top:0 !important; left:-100% !important; bottom:0 !important;
+        width:82vw !important; max-width:300px !important; z-index:200 !important;
+        overflow-y:auto !important; box-shadow:6px 0 32px rgba(0,0,0,0.7) !important;
+        transition:left 0.28s cubic-bezier(0.4,0,0.2,1) !important;
+      }
+      .sidebar.mob-open { left:0 !important; display:flex !important; flex-direction:column !important; }
+
+      /* Month grid */
+      .cal-cell { min-height:52px !important; padding:4px 3px !important; }
+      .cal-daynr { font-size:12px !important; width:22px !important; height:22px !important; }
+      .cal-event-label { font-size:9px !important; padding:2px 5px !important; letter-spacing:0 !important; }
+      .cal-weekday { font-size:10px !important; padding:6px 3px !important; }
+      .cal-btcprice { display:none !important; }
+
+      /* All modals → bottom sheets */
+      [style*="position:fixed"][style*="inset:0"] {
+        align-items:flex-end !important;
+      }
+      [style*="borderRadius:14px"],[style*="borderRadius:16px"],[style*="border-radius:16px"] {
+        border-radius:20px 20px 0 0 !important;
+        max-height:90vh !important;
+        overflow-y:auto !important;
+        width:100% !important;
+        max-width:100% !important;
+      }
+
+      /* Infographic card */
+      .inf-modal-inner { padding:8px 4px 16px !important; }
+      [id="macroCard"],[id="cpiCard"] { width:92vw !important; }
+
+      /* BTC alert */
+      .btc-alert-banner { font-size:11px !important; padding:0 8px !important; min-height:40px !important; }
+
+      /* Week/Plan scroll */
+      #weekPlanGrid { overflow-x:auto !important; -webkit-overflow-scrolling:touch !important; }
+    }
+
+    @media(max-width:480px){
+      .cal-cell { min-height:44px !important; }
+      .cal-event-label { font-size:8px !important; }
+      .cal-daynr { font-size:11px !important; }
+    }
+
+    /* iOS safe area support */
+    @supports(padding:max(0px)){
+      #mob-bar { padding-bottom:max(10px,env(safe-area-inset-bottom,10px)) !important; }
+    }
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+<script type="text/babel">
+const {useState,useEffect,useCallback,useRef}=React;
+
+/* ─── COINS ─── */
+const COINS=[
+  {id:"bitcoin",          sym:"BTC",  name:"Bitcoin",   icon:"₿",  color:"#f7931a"},
+  {id:"ethereum",         sym:"ETH",  name:"Ethereum",  icon:"Ξ",  color:"#627eea"},
+  {id:"binancecoin",      sym:"BNB",  name:"BNB",       icon:"◈",  color:"#f3ba2f"},
+  {id:"solana",           sym:"SOL",  name:"Solana",    icon:"◎",  color:"#9945ff"},
+  {id:"ripple",           sym:"XRP",  name:"XRP",       icon:"✕",  color:"#00aae4"},
+  {id:"cardano",          sym:"ADA",  name:"Cardano",   icon:"₳",  color:"#3cc8c8"},
+  {id:"dogecoin",         sym:"DOGE", name:"Dogecoin",  icon:"Ð",  color:"#c2a633"},
+  {id:"avalanche-2",      sym:"AVAX", name:"Avalanche", icon:"▲",  color:"#e84142"},
+  {id:"the-open-network", sym:"TON",  name:"Toncoin",   icon:"◆",  color:"#0098ea"},
+  {id:"sui",              sym:"SUI",  name:"Sui",       icon:"◉",  color:"#6fbcf0"},
+];
+
+/* ─── EVENTS ─── */
+const BASE_EVENTS=[
+  {id:"cpi-jan", date:"2026-01-15",type:"CPI", title:"CPI Data",       desc:"December 2025 CPI",         dubai:"4:30 PM", et:"8:30 AM", done:true, actual:"2.9%"},
+  {id:"cpi-feb", date:"2026-02-13",type:"CPI", title:"CPI Data",       desc:"January 2026 CPI",          dubai:"4:30 PM", et:"8:30 AM", done:true, actual:"2.4%"},
+  {id:"cpi-mar", date:"2026-03-11",type:"CPI", title:"CPI Data",       desc:"February 2026 CPI",         dubai:"4:30 PM", et:"8:30 AM", done:false,fc:"~2.5%",hot:true},
+  {id:"cpi-apr", date:"2026-04-10",type:"CPI", title:"CPI Data",       desc:"March 2026 CPI",            dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"cpi-may", date:"2026-05-13",type:"CPI", title:"CPI Data",       desc:"April 2026 CPI",            dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"cpi-jun", date:"2026-06-11",type:"CPI", title:"CPI Data",       desc:"May 2026 CPI",              dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"cpi-jul", date:"2026-07-14",type:"CPI", title:"CPI Data",       desc:"June 2026 CPI",             dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"cpi-aug", date:"2026-08-12",type:"CPI", title:"CPI Data",       desc:"July 2026 CPI",             dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"cpi-sep", date:"2026-09-10",type:"CPI", title:"CPI Data",       desc:"August 2026 CPI",           dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"cpi-oct", date:"2026-10-13",type:"CPI", title:"CPI Data",       desc:"September 2026 CPI",        dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"cpi-nov", date:"2026-11-12",type:"CPI", title:"CPI Data",       desc:"October 2026 CPI",          dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"cpi-dec", date:"2026-12-11",type:"CPI", title:"CPI Data",       desc:"November 2026 CPI",         dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"fomc-jan",date:"2026-01-28",type:"FOMC",title:"FOMC Decision",  desc:"Fed Rate Decision",         dubai:"10:00 PM",et:"2:00 PM", done:true, actual:"Hold 3.5–3.75%"},
+  {id:"fomc-mar",date:"2026-03-19",type:"FOMC",title:"FOMC + Dot Plot",desc:"Rate Decision + SEP",       dubai:"10:00 PM",et:"2:00 PM", done:false,sep:true},
+  {id:"fomc-may",date:"2026-05-07",type:"FOMC",title:"FOMC Decision",  desc:"Fed Rate Decision",         dubai:"10:00 PM",et:"2:00 PM", done:false},
+  {id:"fomc-jun",date:"2026-06-18",type:"FOMC",title:"FOMC + Dot Plot",desc:"Rate Decision + SEP",       dubai:"10:00 PM",et:"2:00 PM", done:false,sep:true},
+  {id:"fomc-jul",date:"2026-07-30",type:"FOMC",title:"FOMC Decision",  desc:"Fed Rate Decision",         dubai:"10:00 PM",et:"2:00 PM", done:false},
+  {id:"fomc-sep",date:"2026-09-17",type:"FOMC",title:"FOMC + Dot Plot",desc:"Rate Decision + SEP",       dubai:"10:00 PM",et:"2:00 PM", done:false,sep:true},
+  {id:"fomc-oct",date:"2026-10-29",type:"FOMC",title:"FOMC Decision",  desc:"Fed Rate Decision",         dubai:"10:00 PM",et:"2:00 PM", done:false},
+  {id:"fomc-dec",date:"2026-12-10",type:"FOMC",title:"FOMC + Dot Plot",desc:"Rate Decision + SEP",       dubai:"10:00 PM",et:"2:00 PM", done:false,sep:true},
+  {id:"nfp-feb", date:"2026-02-06",type:"NFP", title:"NFP Jobs Report",desc:"January Jobs Data",         dubai:"4:30 PM", et:"8:30 AM", done:true},
+  {id:"nfp-mar", date:"2026-03-06",type:"NFP", title:"NFP Jobs Report",desc:"February Jobs Data",        dubai:"4:30 PM", et:"8:30 AM", done:true},
+  {id:"nfp-apr", date:"2026-04-03",type:"NFP", title:"NFP Jobs Report",desc:"March Jobs Data",           dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"ppi-mar", date:"2026-03-12",type:"PPI", title:"PPI Data",       desc:"February Producer Prices",  dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"ppi-apr", date:"2026-04-11",type:"PPI", title:"PPI Data",       desc:"March Producer Prices",     dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"pce-mar", date:"2026-03-27",type:"PCE", title:"Core PCE",       desc:"Fed's Preferred Inflation", dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"gdp-q1",  date:"2026-04-30",type:"GDP", title:"GDP Q1 Advance", desc:"Q1 2026 GDP Estimate",      dubai:"4:30 PM", et:"8:30 AM", done:false},
+  // ── CRYPTO EVENTS ──
+  {id:"sol-unlock-mar",  date:"2026-03-15",type:"UNLOCK",title:"SOL Token Unlock",    desc:"~11M SOL unlocks (~$1.4B)",          dubai:"All Day", et:"All Day", done:false},
+  {id:"eth-unlock-apr",  date:"2026-04-01",type:"UNLOCK",title:"ETH Validator Unlock",desc:"Large ETH validator exit queue",      dubai:"All Day", et:"All Day", done:false},
+  {id:"bnb-burn-q1",     date:"2026-04-15",type:"UNLOCK",title:"BNB Quarterly Burn",  desc:"Q1 2026 BNB Auto-Burn Event",        dubai:"All Day", et:"All Day", done:false},
+
+  // ── NFP (May–Dec 2026) ──
+  {id:"nfp-may",  date:"2026-05-01", type:"NFP", title:"NFP Jobs Report", desc:"April 2026 Jobs",     dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"nfp-jun",  date:"2026-06-05", type:"NFP", title:"NFP Jobs Report", desc:"May 2026 Jobs",       dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"nfp-jul",  date:"2026-07-02", type:"NFP", title:"NFP Jobs Report", desc:"June 2026 Jobs",      dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"nfp-aug",  date:"2026-08-07", type:"NFP", title:"NFP Jobs Report", desc:"July 2026 Jobs",      dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"nfp-sep",  date:"2026-09-04", type:"NFP", title:"NFP Jobs Report", desc:"August 2026 Jobs",    dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"nfp-oct",  date:"2026-10-02", type:"NFP", title:"NFP Jobs Report", desc:"September 2026 Jobs", dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"nfp-nov",  date:"2026-11-06", type:"NFP", title:"NFP Jobs Report", desc:"October 2026 Jobs",   dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"nfp-dec",  date:"2026-12-04", type:"NFP", title:"NFP Jobs Report", desc:"November 2026 Jobs",  dubai:"4:30 PM", et:"8:30 AM", done:false},
+  // ── PCE (all 2026) ──
+  {id:"pce-jan",  date:"2026-01-30", type:"PCE", title:"Core PCE",        desc:"December 2025 PCE",   dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"pce-feb",  date:"2026-02-27", type:"PCE", title:"Core PCE",        desc:"January 2026 PCE",    dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"pce-apr",  date:"2026-04-24", type:"PCE", title:"Core PCE",        desc:"March 2026 PCE",      dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"pce-may",  date:"2026-05-29", type:"PCE", title:"Core PCE",        desc:"April 2026 PCE",      dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"pce-jun",  date:"2026-06-26", type:"PCE", title:"Core PCE",        desc:"May 2026 PCE",        dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"pce-jul",  date:"2026-07-31", type:"PCE", title:"Core PCE",        desc:"June 2026 PCE",       dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"pce-aug",  date:"2026-08-28", type:"PCE", title:"Core PCE",        desc:"July 2026 PCE",       dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"pce-sep",  date:"2026-09-25", type:"PCE", title:"Core PCE",        desc:"August 2026 PCE",     dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"pce-oct",  date:"2026-10-30", type:"PCE", title:"Core PCE",        desc:"September 2026 PCE",  dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"pce-nov",  date:"2026-11-27", type:"PCE", title:"Core PCE",        desc:"October 2026 PCE",    dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"pce-dec",  date:"2026-12-31", type:"PCE", title:"Core PCE",        desc:"November 2026 PCE",   dubai:"4:30 PM", et:"8:30 AM", done:false},
+  // ── PPI (all 2026) ──
+  {id:"ppi-jan",  date:"2026-01-14", type:"PPI", title:"PPI Data",        desc:"December 2025 PPI",   dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"ppi-feb",  date:"2026-02-12", type:"PPI", title:"PPI Data",        desc:"January 2026 PPI",    dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"ppi-may",  date:"2026-05-14", type:"PPI", title:"PPI Data",        desc:"April 2026 PPI",      dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"ppi-jun",  date:"2026-06-11", type:"PPI", title:"PPI Data",        desc:"May 2026 PPI",        dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"ppi-jul",  date:"2026-07-14", type:"PPI", title:"PPI Data",        desc:"June 2026 PPI",       dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"ppi-aug",  date:"2026-08-13", type:"PPI", title:"PPI Data",        desc:"July 2026 PPI",       dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"ppi-sep",  date:"2026-09-11", type:"PPI", title:"PPI Data",        desc:"August 2026 PPI",     dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"ppi-oct",  date:"2026-10-14", type:"PPI", title:"PPI Data",        desc:"September 2026 PPI",  dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"ppi-nov",  date:"2026-11-13", type:"PPI", title:"PPI Data",        desc:"October 2026 PPI",    dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"ppi-dec",  date:"2026-12-10", type:"PPI", title:"PPI Data",        desc:"November 2026 PPI",   dubai:"4:30 PM", et:"8:30 AM", done:false},
+  // ── GDP (Q1–Q4 2026) ──
+  {id:"gdp-q2",   date:"2026-07-30", type:"GDP", title:"GDP Q2 2026",     desc:"Advance Estimate Q2", dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"gdp-q3",   date:"2026-10-29", type:"GDP", title:"GDP Q3 2026",     desc:"Advance Estimate Q3", dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"gdp-q4",   date:"2027-01-28", type:"GDP", title:"GDP Q4 2026",     desc:"Advance Estimate Q4", dubai:"4:30 PM", et:"8:30 AM", done:false},
+  {id:"btc-halving-next",date:"2028-04-20",type:"HALVING",title:"BTC Halving #5",     desc:"Block reward: 1.5625 → 0.78125 BTC", dubai:"~April",  et:"~April",  done:false},
+];
+
+const TC={CPI:"#ff6b35",FOMC:"#a78bfa",NFP:"#38bdf8",PPI:"#fbbf24",PCE:"#34d399",GDP:"#f472b6",HALVING:"#f7931a",UNLOCK:"#e879f9"};
+const IC={CPI:"📊",FOMC:"🏛️",NFP:"👔",PPI:"🏭",PCE:"💰",GDP:"📈",HALVING:"⛏️",UNLOCK:"🔓"};
+const ML=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const DS=["S","M","T","W","T","F","S"];
+
+const fp=p=>{if(!p&&p!==0)return"—";if(p>=1000)return"$"+Math.round(p).toLocaleString();if(p>=1)return"$"+p.toFixed(2);return"$"+p.toFixed(4)};
+const fb=n=>(!n||n===0)?"—":n>=1e9?"$"+(n/1e9).toFixed(2)+"B":n>=1e6?"$"+(n/1e6).toFixed(0)+"M":"$"+n.toFixed(2);
+
+/* ══════════════════════════════════════════════════
+   POST TEMPLATE GENERATOR
+══════════════════════════════════════════════════ */
+function generatePost(ev, btcPrice, btcChg){
+  const btcStr = btcPrice ? `$${Math.round(btcPrice).toLocaleString()}` : "N/A";
+  const chgStr = btcChg != null ? `${btcChg>=0?"+":""}${btcChg.toFixed(2)}%` : "";
+  const dateStr = new Date(ev.date).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  const up = btcChg >= 0;
+
+  if(ev.type === "CPI"){
+    if(ev.done && ev.actual){
+      return `📊 CPI DATA JUST DROPPED!
+
+${ev.desc} → ${ev.actual}
+
+${ev.actual < "2.5%" ? "✅ Inflation cooling down — this is what the Fed wants to see!" : ev.actual > "3%" ? "⚠️ Inflation still running hot — Fed will stay cautious." : "⚖️ Inflation in line with expectations — mixed signals for markets."}
+
+🔸 Bitcoin Reaction: BTC is currently at ${btcStr} (${chgStr} 24h)
+${up ? "📈 Market holding strong after the data." : "📉 Some selling pressure post-release."}
+
+What does this mean for crypto?
+→ Lower CPI = less pressure on Fed to hike rates
+→ Rate cuts = bullish for risk assets like BTC & ETH
+→ Watch for more confirmation in the next PCE print
+
+🇦🇪 Dubai time: ${ev.dubai}
+
+Follow Crypto Insider MM for more macro updates 👉 @cimm_1
+
+#Bitcoin #CPI #Crypto #MacroMonday #CIMM`;
+    } else {
+      return `📊 ⚠️ CPI DATA ALERT — COMING TODAY!
+
+${ev.desc} releases ${ev.dubai} Dubai time (${ev.et} ET)
+
+📌 Forecast: ${ev.fc || "TBD"}
+📌 Previous: Check latest readings
+📌 What to watch: Any deviation from forecast = volatility!
+
+🔸 Bitcoin NOW: ${btcStr} ${chgStr ? `(${chgStr})` : ""}
+${up ? "📈 BTC holding well heading into the print." : "📉 BTC seeing some pre-release jitters."}
+
+💡 Why does CPI matter for crypto?
+→ Higher than expected = Fed keeps rates high = bearish pressure
+→ Lower than expected = rate cut hopes = potential BTC pump
+→ In line with forecast = neutral, wait for next catalyst
+
+⏰ Set your alarm! Big moves possible in the next few hours.
+
+Follow Crypto Insider MM → @cimm_1
+
+#Bitcoin #CPI #Inflation #CryptoNews #CIMM #Macro`;
+    }
+  }
+
+  if(ev.type === "FOMC"){
+    if(ev.done && ev.actual){
+      return `🏛️ FOMC DECISION: ${ev.actual.toUpperCase()}
+
+The Federal Reserve has announced: ${ev.actual}
+
+${ev.actual.toLowerCase().includes("hold") ? "⚖️ Fed holds steady — no rate change this meeting. Markets now pricing in future cuts." : ev.actual.toLowerCase().includes("cut") ? "🎉 Rate CUT confirmed! Historically bullish for risk assets." : "⚠️ Rate HIKE — tightening continues, watch for crypto reaction."}
+
+🔸 Bitcoin NOW: ${btcStr} ${chgStr ? `(${chgStr} 24h)` : ""}
+${up ? "📈 BTC reacting positively." : "📉 BTC pulling back post-announcement."}
+
+Key takeaways:
+→ Watch the Fed press conference for forward guidance
+→ Dot Plot shows where rates are headed${ev.sep ? "\n→ New Dot Plot released today — major signal for 2026" : ""}
+→ Next FOMC meeting will be key
+
+🇦🇪 Dubai: ${ev.dubai} | 🇺🇸 ET: ${ev.et}
+
+Follow @cimm_1 for live crypto reactions!
+
+#FOMC #FederalReserve #Bitcoin #CryptoNews #CIMM`;
+    } else {
+      return `🏛️ FOMC MEETING — HAPPENING ${dateStr.toUpperCase()}!
+
+The Federal Reserve meets today to decide on interest rates.
+
+📌 Current Rate: 3.50–3.75%
+📌 Decision Time: ${ev.dubai} Dubai | ${ev.et} ET${ev.sep ? "\n📌 Dot Plot + SEP also released today — MAJOR EVENT!" : ""}
+
+🔸 Bitcoin pre-FOMC: ${btcStr} ${chgStr ? `(${chgStr})` : ""}
+
+💡 3 scenarios to watch:
+1️⃣ HOLD → BTC likely stable to bullish
+2️⃣ CUT → Potential BTC pump 🚀
+3️⃣ Hawkish language → Risk-off, watch for dip
+
+${ev.sep ? "🔵 BONUS: New Dot Plot today = where Fed sees rates going → huge volatility potential!\n" : ""}⏰ Stay close to your screens tonight!
+
+Live reaction post coming after 10 PM Dubai 👇
+
+Follow @cimm_1 — Crypto Insider MM
+
+#FOMC #FedWatch #Bitcoin #Crypto #CIMM${ev.sep?" #DotPlot":""}`;
+    }
+  }
+
+  if(ev.type === "NFP"){
+    if(ev.done){
+      return `👔 NFP JOBS REPORT IS OUT!
+
+${ev.desc} numbers have been released.
+
+🔸 Bitcoin: ${btcStr} ${chgStr ? `(${chgStr} 24h)` : ""}
+
+Why NFP matters for crypto:
+→ Strong jobs = Fed stays tight = headwind for BTC
+→ Weak jobs = Fed cuts sooner = tailwind for BTC
+→ In line = markets focus back on inflation data
+
+🇦🇪 Dubai: ${ev.dubai} | 🇺🇸 ET: ${ev.et}
+
+Next big macro event: Watch the calendar 👀
+
+Follow @cimm_1 for daily crypto + macro coverage
+
+#NFP #Jobs #Bitcoin #MacroMonday #CIMM`;
+    } else {
+      return `👔 NFP JOBS REPORT — ${dateStr.toUpperCase()}
+
+${ev.desc} releases today at ${ev.dubai} Dubai time.
+
+🔸 Bitcoin pre-NFP: ${btcStr} ${chgStr ? `(${chgStr})` : ""}
+
+💡 What to watch:
+→ Jobs > 200K = strong economy → Fed stays hawkish
+→ Jobs < 100K = slowdown → Fed may cut sooner
+→ Wage growth number = inflation signal
+
+NFP often creates sharp moves in crypto markets — stay alert!
+
+⏰ ${ev.dubai} Dubai | ${ev.et} ET
+
+Follow @cimm_1 — Crypto Insider MM 🔔
+
+#NFP #JobsReport #Bitcoin #CryptoMacro #CIMM`;
+    }
+  }
+
+  if(ev.type === "PPI"){
+    return `🏭 PPI DATA — ${dateStr.toUpperCase()}
+
+${ev.desc} releasing today at ${ev.dubai} Dubai time.
+
+Producer Price Index = upstream inflation signal before it hits consumers.
+
+🔸 Bitcoin: ${btcStr} ${chgStr ? `(${chgStr} 24h)` : ""}
+
+💡 Why PPI matters:
+→ Higher PPI = inflation may rise further (bearish for rate cuts)
+→ Lower PPI = disinflation trend continuing (bullish for BTC)
+→ PPI + CPI together = Fed's full inflation picture
+
+⏰ ${ev.dubai} Dubai | ${ev.et} ET
+
+Stay tuned for reaction post 👇
+
+Follow @cimm_1 — Crypto Insider MM
+
+#PPI #Inflation #Bitcoin #CryptoNews #CIMM`;
+  }
+
+  if(ev.type === "PCE"){
+    return `💰 CORE PCE DATA — ${dateStr.toUpperCase()}
+
+The Fed's FAVORITE inflation measure drops today!
+
+${ev.desc} at ${ev.dubai} Dubai time.
+
+🔸 Bitcoin: ${btcStr} ${chgStr ? `(${chgStr} 24h)` : ""}
+
+💡 PCE vs CPI — which matters more?
+→ The Fed officially targets PCE (not CPI)
+→ Core PCE strips out food & energy
+→ Target: 2.0% — we're watching how close we are
+
+This print directly influences rate cut timing → BTC reaction expected!
+
+⏰ ${ev.dubai} Dubai | ${ev.et} ET
+
+Follow @cimm_1 — Crypto Insider MM 🔔
+
+#PCE #FedInflation #Bitcoin #RateCuts #CIMM`;
+  }
+
+  if(ev.type === "GDP"){
+    return `📈 GDP DATA — ${dateStr.toUpperCase()}
+
+${ev.desc} releases today at ${ev.dubai} Dubai time.
+
+Gross Domestic Product = health of the entire US economy.
+
+🔸 Bitcoin: ${btcStr} ${chgStr ? `(${chgStr} 24h)` : ""}
+
+💡 What to watch:
+→ GDP > 2.5% = strong economy, Fed stays cautious on cuts
+→ GDP < 1.5% = slowdown risk, rate cuts more likely
+→ Negative GDP = recession fears = volatility in all markets
+
+GDP + CPI + Jobs = the complete macro picture for BTC direction.
+
+⏰ ${ev.dubai} Dubai | ${ev.et} ET
+
+Follow @cimm_1 — Crypto Insider MM
+
+#GDP #Economy #Bitcoin #CryptoMacro #CIMM`;
+  }
+
+  return `📅 ${ev.title} — ${dateStr}\n\n${ev.desc}\n\n🇦🇪 Dubai: ${ev.dubai} | 🇺🇸 ET: ${ev.et}\n\n🔸 BTC: ${btcStr}\n\nFollow @cimm_1 — Crypto Insider MM\n\n#Crypto #Bitcoin #CIMM`;
+}
+
+
+
+
+/* ══════════════════════════════════════════════════
+   MACRO INFOGRAPHIC MODAL (PPI / PCE / FOMC)
+══════════════════════════════════════════════════ */
+function MacroInfModal({ev, btcLive, onClose}){
+  const [inputVal,setInputVal]=React.useState("");
+  const [scenario,setScenario]=React.useState(null);
+  const [btcStr,setBtcStr]=React.useState("~$69,000");
+  const type=ev?ev.type:"PPI";
+
+  React.useEffect(()=>{
+    if(btcLive&&btcLive.price){
+      const p=btcLive.price,c=btcLive.chg||0;
+      setBtcStr("$"+Math.round(p).toLocaleString()+" "+(c>=0?"▲":"▼")+" "+Math.abs(c).toFixed(2)+"%");
+    }
+  },[btcLive]);
+
+  // ── PPI config ──
+  const PPI_SCEN={
+    hot:{theme:"#ef4444",bg:"radial-gradient(ellipse at 30% 20%,#2d0808,#0a0a0f 60%)",pill:"🔴 HOT — Producer Prices Rising",vTitle:"⚠️ HOT PPI — Inflation Pipeline Pressure",vBody:"Producer prices rising = CPI will follow. Fed stays hawkish. BTC faces short-term headwinds.",fedCuts:{v:"Further Delayed",c:"#ef4444"},btcOut:{v:"Bearish ↓",c:"#ef4444"},riskOut:{v:"Risk-Off",c:"#ef4444"},usdOut:{v:"Stronger",c:"#22c55e"},trend:"↑"},
+    inline:{theme:"#f59e0b",bg:"radial-gradient(ellipse at 30% 20%,#1a1200,#0a0a0f 60%)",pill:"🟡 IN-LINE — As Expected",vTitle:"⚖️ IN-LINE PPI — No Surprise",vBody:"PPI matched estimates. Inflation pipeline neutral. Markets look to CPI for next signal.",fedCuts:{v:"Unchanged",c:"#f59e0b"},btcOut:{v:"Sideways",c:"#f59e0b"},riskOut:{v:"Neutral",c:"#f59e0b"},usdOut:{v:"Stable",c:"#f59e0b"},trend:"→"},
+    cool:{theme:"#22c55e",bg:"radial-gradient(ellipse at 30% 20%,#002010,#0a0a0f 60%)",pill:"🟢 COOL — Producer Prices Easing",vTitle:"✅ COOL PPI — Bullish Signal",vBody:"Producer prices cooling = consumer inflation should follow. Rate cuts come closer. BTC bullish.",fedCuts:{v:"Sooner ✅",c:"#22c55e"},btcOut:{v:"Bullish ↑",c:"#22c55e"},riskOut:{v:"Risk-On",c:"#22c55e"},usdOut:{v:"Weaker",c:"#ef4444"},trend:"↓"},
+  };
+
+  // ── PCE config ──
+  const PCE_SCEN={
+    hot:{theme:"#ef4444",bg:"radial-gradient(ellipse at 30% 20%,#2d0808,#0a0a0f 60%)",pill:"🔴 HOT — PCE Above 2% Target",vTitle:"⚠️ HOT PCE — Fed's Worry Metric",vBody:"PCE is the Fed's FAVORITE inflation gauge. Hot print = rate cuts dead. Hawkish Fed confirmed.",fedCuts:{v:"Dead ❌",c:"#ef4444"},btcOut:{v:"Bearish ↓",c:"#ef4444"},riskOut:{v:"Risk-Off",c:"#ef4444"},usdOut:{v:"Stronger",c:"#22c55e"},trend:"↑"},
+    inline:{theme:"#f59e0b",bg:"radial-gradient(ellipse at 30% 20%,#1a1200,#0a0a0f 60%)",pill:"🟡 IN-LINE — On Track",vTitle:"⚖️ IN-LINE PCE — Steady Progress",vBody:"PCE on track. Fed's preferred gauge shows steady disinflation. FOMC likely holds but no urgency.",fedCuts:{v:"Patient",c:"#f59e0b"},btcOut:{v:"Sideways",c:"#f59e0b"},riskOut:{v:"Neutral",c:"#f59e0b"},usdOut:{v:"Stable",c:"#f59e0b"},trend:"→"},
+    cool:{theme:"#22c55e",bg:"radial-gradient(ellipse at 30% 20%,#002010,#0a0a0f 60%)",pill:"🟢 COOL — Below Expectations",vTitle:"✅ COOL PCE — Rate Cut Green Light",vBody:"Cool PCE = Fed's preferred gauge heading to 2% target. Rate cuts accelerate. Very bullish for risk.",fedCuts:{v:"Coming Soon ✅",c:"#22c55e"},btcOut:{v:"Bullish ↑",c:"#22c55e"},riskOut:{v:"Risk-On",c:"#22c55e"},usdOut:{v:"Weaker",c:"#ef4444"},trend:"↓"},
+  };
+
+  // ── FOMC config (Hold/Cut/Hike) ──
+  const FOMC_SCEN={
+    hold:{theme:"#f59e0b",bg:"radial-gradient(ellipse at 30% 20%,#1a1200,#0a0a0f 60%)",pill:"🟡 HOLD — Rates Unchanged",vTitle:"⚖️ HOLD — Wait & See Mode",vBody:"Fed holds rates. Markets look for dot plot signals. BTC neutral to slightly bullish if statement is dovish.",icon:"⏸️",tag:"HOLD",tagLong:"No Change",rateChg:"0 bps",btcOut:{v:"Neutral ↔",c:"#f59e0b"},riskOut:{v:"Mixed",c:"#f59e0b"},usdOut:{v:"Stable",c:"#f59e0b"},nextMove:{v:"Data-Dependent",c:"#f59e0b"}},
+    cut:{theme:"#22c55e",bg:"radial-gradient(ellipse at 30% 20%,#002010,#0a0a0f 60%)",pill:"🟢 CUT — Rate Cut Confirmed",vTitle:"✅ RATE CUT — Risk-On Signal",vBody:"Fed cuts rates! Liquidity flows back into risk assets. Dollar weakens. Historically very bullish for BTC.",icon:"📉",tag:"CUT",tagLong:"-25 bps",rateChg:"-25 bps",btcOut:{v:"Bullish ↑↑",c:"#22c55e"},riskOut:{v:"Risk-On 🚀",c:"#22c55e"},usdOut:{v:"Weaker",c:"#ef4444"},nextMove:{v:"More Cuts Likely",c:"#22c55e"}},
+    hike:{theme:"#ef4444",bg:"radial-gradient(ellipse at 30% 20%,#2d0808,#0a0a0f 60%)",pill:"🔴 HIKE — Surprise Rate Hike",vTitle:"⚠️ HIKE — Black Swan Event",vBody:"Surprise rate hike! Extremely hawkish. Risk assets dump hard. BTC likely sees major sell-off.",icon:"📈",tag:"HIKE",tagLong:"+25 bps",rateChg:"+25 bps",btcOut:{v:"Bearish ↓↓",c:"#ef4444"},riskOut:{v:"Risk-Off 💥",c:"#ef4444"},usdOut:{v:"Much Stronger",c:"#22c55e"},nextMove:{v:"More Hikes Possible",c:"#ef4444"}},
+  };
+
+  const isPriceType=type==="PPI"||type==="PCE";
+  const isFOMC=type==="FOMC";
+  const isUNLOCK=type==="UNLOCK";
+
+  const SCEN=type==="PPI"?PPI_SCEN:type==="PCE"?PCE_SCEN:type==="FOMC"?FOMC_SCEN:UNLOCK_SCEN;
+
+  // ── UNLOCK config ──
+  const UNLOCK_SCEN={
+    dump:{theme:"#ef4444",bg:"radial-gradient(ellipse at 30% 20%,#2d0808,#0a0a0f 60%)",pill:"🔴 SELL PRESSURE — Unlock Incoming",vTitle:"⚠️ LARGE UNLOCK — Watch for Dumps",vBody:"Early investors & team tokens unlock. Selling pressure likely. Price dips possible. Watch for whale moves on-chain.",icon:"🔓",tag:"DUMP RISK",btcCorr:{v:"Negative ↓",c:"#ef4444"},sellP:{v:"HIGH ⚠️",c:"#ef4444"},whales:{v:"Watch On-chain",c:"#f97316"},strat:{v:"Wait & See",c:"#ffffff60"}},
+    neutral:{theme:"#f59e0b",bg:"radial-gradient(ellipse at 30% 20%,#1a1200,#0a0a0f 60%)",pill:"🟡 MIXED — Could Go Either Way",vTitle:"⚖️ NEUTRAL UNLOCK — No Clear Signal",vBody:"Medium-size unlock. Some selling expected but project fundamentals matter more. Watch staking ratio.",icon:"🔓",tag:"NEUTRAL",btcCorr:{v:"Mixed →",c:"#f59e0b"},sellP:{v:"MODERATE",c:"#f59e0b"},whales:{v:"Monitor",c:"#f59e0b"},strat:{v:"Hold + Watch",c:"#f59e0b"}},
+    absorbed:{theme:"#22c55e",bg:"radial-gradient(ellipse at 30% 20%,#002010,#0a0a0f 60%)",pill:"🟢 ABSORBED — Market Can Handle It",vTitle:"✅ SMALL UNLOCK — Likely Absorbed",vBody:"Small unlock relative to market cap. Demand likely absorbs supply. Bullish if price holds after unlock date.",icon:"🔓",tag:"ABSORBED",btcCorr:{v:"Positive ↑",c:"#22c55e"},sellP:{v:"LOW ✅",c:"#22c55e"},whales:{v:"Accumulating",c:"#22c55e"},strat:{v:"Buy The Dip",c:"#22c55e"}},
+  };
+
+  const THEME_COLOR={PPI:"#fbbf24",PCE:"#34d399",FOMC:"#a78bfa",UNLOCK:"#e879f9"};
+  const col_base=THEME_COLOR[type]||"#f7931a";
+
+  const getKey=v=>{
+    if(isFOMC||isUNLOCK)return v;
+    const n=parseFloat(v);
+    if(type==="PPI"){if(n>0.3)return"hot";if(n<0.1)return"cool";return"inline";}
+    if(type==="PCE"){if(n>2.8)return"hot";if(n<2.4)return"cool";return"inline";}
+    return"inline";
+  };
+
+  const handleGen=(v)=>{
+    const key=getKey(v);
+    setInputVal(isFOMC?v:String(v));
+    setScenario({key,val:v});
+  };
+
+  const s=scenario?SCEN[scenario.key]:null;
+  const col=s?s.theme:col_base;
+
+  // Presets per type
+  const presets=isFOMC
+    ?[["⏸️ HOLD","hold","#f59e0b"],["📉 CUT","cut","#22c55e"],["📈 HIKE","hike","#ef4444"]]
+    :isUNLOCK
+      ?[["🔴 Large Unlock","dump","#ef4444"],["🟡 Medium Unlock","neutral","#f59e0b"],["🟢 Small Unlock","absorbed","#22c55e"]]
+      :type==="PPI"
+        ?[["🔴 Hot 0.5%",0.5,"#ef4444"],["🟡 In-line 0.2%",0.2,"#f59e0b"],["🟢 Cool 0.0%",0.0,"#22c55e"]]
+        :[["🔴 Hot 3.0%",3.0,"#ef4444"],["🟡 In-line 2.6%",2.6,"#f59e0b"],["🟢 Cool 2.2%",2.2,"#22c55e"]];
+
+  const prevMap={PPI:"0.2% (prev)",PCE:"2.6% (prev)",FOMC:"3.50–3.75%",UNLOCK:"—"};
+  const fcMap={PPI:"~0.2% MoM",PCE:"~2.6% YoY",FOMC:"Hold (97%)",UNLOCK:"Size ကြည့်"};
+  const impactLabels=isFOMC
+    ?[["₿","BTC","btcOut"],["📈","Risk","riskOut"],["💵","USD","usdOut"],["➡️","Next","nextMove"]]
+    :isUNLOCK
+      ?[["₿","BTC Corr","btcCorr"],["💸","Sell Pressure","sellP"],["🐋","Whales","whales"],["🎯","Strategy","strat"]]
+      :[["🏛️","Fed Cuts","fedCuts"],["₿","BTC","btcOut"],["📈","Risk","riskOut"],["💵","USD","usdOut"]];
+
+  return(
+    <div className="fadeIn" onClick={onClose} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.88)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",zIndex:1000,padding:"12px 8px 20px",backdropFilter:"blur(6px)",overflowY:"auto"}}>
+      <div className="fadeUp" onClick={e=>e.stopPropagation()} style={{width:"100%",maxWidth:540,display:"flex",flexDirection:"column",gap:12}}>
+
+        {/* Header */}
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div style={{fontSize:15,fontWeight:700,color:"#fff"}}>⚡ {type} Reaction Infographic</div>
+          <button onClick={onClose} className="btn" style={{background:"#ffffff15",border:"none",color:"#fff",cursor:"pointer",borderRadius:"50%",width:30,height:30,fontSize:18,display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
+        </div>
+
+        {/* Input */}
+        <div style={{background:"#111118",borderRadius:14,padding:16,border:"1px solid "+col_base+"25"}}>
+          <div style={{fontSize:11,color:col_base,fontWeight:700,letterSpacing:2,marginBottom:10}}>
+            {isFOMC?"FOMC DECISION ရွေးပါ":type+" ACTUAL % ထည့်ပါ"}
+          </div>
+          {!isFOMC&&!isUNLOCK&&<div style={{display:"flex",gap:10,alignItems:"center",marginBottom:10,flexWrap:"wrap"}}>
+            <input value={inputVal} onChange={e=>{setInputVal(e.target.value);if(e.target.value&&!isNaN(parseFloat(e.target.value)))handleGen(parseFloat(e.target.value));}} type="number" step="0.1" min="-1" max="10" placeholder={type==="PPI"?"0.2":"2.6"}
+              style={{width:110,padding:"10px 14px",background:"#0a0a12",border:"1px solid "+col+"50",borderRadius:8,color:"#fff",fontSize:22,fontFamily:"monospace",outline:"none",textAlign:"center"}}/>
+            <div style={{fontSize:10,color:"#ffffff30",lineHeight:1.7}}>
+              <div>Previous: <span style={{color:"#ffffff55"}}>{prevMap[type]}</span></div>
+              <div>Forecast: <span style={{color:"#ffffff55"}}>{fcMap[type]}</span></div>
+            </div>
+          </div>}
+          {isUNLOCK&&<div style={{fontSize:11,color:"#ffffff40",marginBottom:10,lineHeight:1.7}}>Unlock size ကြည့်ပြီး scenario ရွေးပါ 👇</div>}
+          <div style={{display:"flex",gap:7,flexWrap:"wrap"}}>
+            {presets.map(([label,val,c])=>(
+              <button key={label} onClick={()=>handleGen(val)} className="btn"
+                style={{padding:(isFOMC||isUNLOCK)?"10px 18px":"6px 12px",borderRadius:(isFOMC||isUNLOCK)?10:20,fontSize:(isFOMC||isUNLOCK)?13:12,cursor:"pointer",border:"1px solid "+c+"50",background:scenario&&scenario.val===val?c+"30":"transparent",color:c,fontWeight:700,flex:(isFOMC||isUNLOCK)?"1":"0 0 auto"}}>
+                {label}
+              </button>
+            ))}
+          </div>
+          {type==="PPI"&&<div style={{fontSize:10,color:"#ffffff25",marginTop:8,letterSpacing:1}}>🟢 Cool &lt;0.1% · 🟡 In-line 0.1–0.3% · 🔴 Hot &gt;0.3% (MoM)</div>}
+          {type==="PCE"&&<div style={{fontSize:10,color:"#ffffff25",marginTop:8,letterSpacing:1}}>🟢 Cool &lt;2.4% · 🟡 In-line 2.4–2.8% · 🔴 Hot &gt;2.8% (YoY)</div>}
+          {type==="UNLOCK"&&<div style={{fontSize:10,color:"#ffffff25",marginTop:8,letterSpacing:1}}>🔴 Large = &gt;5% circulating supply · 🟡 Medium = 1–5% · 🟢 Small = &lt;1%</div>}
+        </div>
+
+        {/* CARD */}
+        <div id="macroCard" style={{background:s?s.bg:"#0d0d18",width:"100%",aspectRatio:"1",borderRadius:14,position:"relative",overflow:"hidden",border:"1px solid "+col+"30",boxShadow:"0 0 40px "+col+"20",transition:"all .5s"}}>
+          {/* corner frames */}
+          {[[0,0,1,0],[0,1,1,0],[1,0,0,1],[1,1,0,1]].map(([tb,lr,bl,br],i)=>(
+            <div key={i} style={{position:"absolute",top:tb?undefined:14,bottom:tb?14:undefined,left:lr?undefined:14,right:lr?14:undefined,width:36,height:36,borderTop:!tb?"2px solid "+col+"60":undefined,borderBottom:tb?"2px solid "+col+"60":undefined,borderLeft:!lr?"2px solid "+col+"60":undefined,borderRight:lr?"2px solid "+col+"60":undefined,pointerEvents:"none",zIndex:5}}/>
+          ))}
+          <div style={{position:"absolute",top:14,left:52,right:52,height:1.5,background:"linear-gradient(90deg,transparent,"+col+",transparent)",zIndex:5}}/>
+
+          <div style={{padding:"5% 6%",height:"100%",display:"flex",flexDirection:"column",position:"relative",zIndex:2}}>
+            {/* brand */}
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"3%"}}>
+              <div style={{display:"flex",alignItems:"center",gap:6}}>
+                <div style={{width:7,height:7,borderRadius:"50%",background:col,boxShadow:"0 0 8px "+col}}/>
+                <span style={{fontSize:"min(2.8vw,12px)",fontWeight:700,color:col,letterSpacing:2,textTransform:"uppercase"}}>Crypto Insider MM</span>
+              </div>
+              <span style={{fontSize:"min(2.2vw,10px)",color:"#ffffff25",border:"1px solid #ffffff10",padding:"2px 8px",borderRadius:3,letterSpacing:1}}>{type} · {ev?ev.desc:"2026"}</span>
+            </div>
+
+            {/* alert pill */}
+            <div style={{display:"inline-flex",alignItems:"center",background:col+"18",border:"1px solid "+col+"40",borderRadius:20,padding:"3px 14px",marginBottom:"3%",alignSelf:"flex-start"}}>
+              <span style={{fontSize:"min(2.8vw,12px)",fontWeight:700,color:col,letterSpacing:1}}>{s?s.pill:"📊 "+type+" DATA OUT"}</span>
+            </div>
+
+            {/* headline */}
+            <div style={{fontSize:"min(9vw,44px)",fontWeight:900,lineHeight:.92,color:"#fff",marginBottom:"2%"}}>
+              {isFOMC
+                ?<>{ev?ev.desc.toUpperCase():"FOMC"}<br/><span style={{color:col}}>{s?s.icon+" "+s.tagLong:"—"}</span></>
+                :isUNLOCK
+                  ?<>{ev?ev.title.toUpperCase():"TOKEN UNLOCK"}<br/><span style={{color:col}}>{s?s.icon+" "+s.tag:"—"}</span></>
+                  :<>{type}<br/>DATA: <span style={{color:col,transition:"color .4s"}}>{scenario?(isPriceType?scenario.val.toFixed(1)+"%":"—"):"—"}</span></>
+              }
+            </div>
+
+            <div style={{fontSize:"min(2.8vw,12px)",color:"#ffffff50",marginBottom:"3%",lineHeight:1.4}}>
+              {s?s.vBody.substring(0,88)+"…":"Scenario ရွေးပါ"}
+            </div>
+
+            {/* Big number / decision */}
+            {!isFOMC&&!isUNLOCK&&<div style={{display:"flex",alignItems:"flex-end",gap:"3%",marginBottom:"3%"}}>
+              <div>
+                <div style={{fontSize:"min(2vw,9px)",color:"#ffffff30",letterSpacing:2,marginBottom:2}}>ACTUAL</div>
+                <div style={{display:"flex",alignItems:"flex-end",gap:"2%"}}>
+                  <span style={{fontSize:"min(15vw,72px)",fontWeight:900,lineHeight:.9,color:col,textShadow:"0 0 40px "+col+"60",transition:"color .4s"}}>{scenario?scenario.val.toFixed(1):"—"}</span>
+                  <span style={{fontSize:"min(5vw,26px)",color:"#ffffff30",marginBottom:"3%"}}>%</span>
+                </div>
+              </div>
+              <div style={{fontSize:"min(5vw,24px)",color:"#ffffff20",marginBottom:"3%",fontWeight:700}}>→</div>
+              <div style={{textAlign:"center",marginBottom:"2%"}}>
+                <div style={{fontSize:"min(2vw,9px)",color:"#ffffff25",marginBottom:3}}>PREV</div>
+                <div style={{fontSize:"min(4vw,22px)",color:"#ffffff35",fontWeight:700}}>{type==="PPI"?"0.2%":"2.6%"}</div>
+              </div>
+              <div style={{fontSize:"min(4.5vw,24px)",color:col,marginBottom:"3%",fontWeight:900,transition:"color .4s"}}>{s?s.trend:"—"}</div>
+              <div style={{textAlign:"center",marginBottom:"2%"}}>
+                <div style={{fontSize:"min(2vw,9px)",color:"#ffffff25",marginBottom:3}}>FCST</div>
+                <div style={{fontSize:"min(4vw,22px)",color:"#ffffff35",fontWeight:700}}>{type==="PPI"?"~0.2%":"~2.6%"}</div>
+              </div>
+            </div>}
+
+            {isFOMC&&s&&<div style={{display:"flex",alignItems:"center",justifyContent:"center",marginBottom:"3%"}}>
+              <div style={{fontSize:"min(18vw,90px)",fontWeight:900,color:col,textShadow:"0 0 60px "+col+"80",lineHeight:.9,letterSpacing:-2}}>{s.tag}</div>
+            </div>}
+            {isFOMC&&!s&&<div style={{flex:"0 0 15%"}}/>}
+            {isUNLOCK&&s&&<div style={{display:"flex",alignItems:"center",justifyContent:"center",marginBottom:"3%",flexDirection:"column",gap:6}}>
+              <div style={{fontSize:"min(14vw,70px)",fontWeight:900,color:col,textShadow:"0 0 60px "+col+"80",lineHeight:.9}}>{s.tag}</div>
+              <div style={{fontSize:"min(3vw,13px)",color:"#ffffff40",letterSpacing:2}}>{ev?ev.desc:""}</div>
+            </div>}
+            {isUNLOCK&&!s&&<div style={{flex:"0 0 15%"}}/>}
+
+            {/* verdict */}
+            {s&&<div style={{padding:"8px 12px",borderRadius:8,borderLeft:"4px solid "+col,background:col+"12",fontSize:"min(2.5vw,11px)",lineHeight:1.5,color:"#ffffffcc",marginBottom:"3%",transition:"all .4s"}}>
+              <div style={{fontWeight:800,fontSize:"min(3.2vw,14px)",letterSpacing:1,marginBottom:3,color:"#fff"}}>{s.vTitle}</div>
+              {s.vBody.substring(0,85)}…
+            </div>}
+            {!s&&<div style={{flex:1}}/>}
+
+            {/* impacts */}
+            <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"2%",marginBottom:"3%"}}>
+              {impactLabels.map(([icon,label,key],i)=>{
+                const d=s?s[key]:{v:"—",c:"#ffffff30"};
+                return<div key={i} style={{background:"#ffffff06",borderRadius:7,padding:"6px 3px",textAlign:"center",border:"1px solid #ffffff08"}}>
+                  <div style={{fontSize:"min(4vw,18px)"}}>{icon}</div>
+                  <div style={{fontSize:"min(1.8vw,9px)",color:"#ffffff30",letterSpacing:1,margin:"2px 0",textTransform:"uppercase"}}>{label}</div>
+                  <div style={{fontSize:"min(2.2vw,10px)",fontWeight:700,color:d.c,transition:"color .4s"}}>{d.v}</div>
+                </div>;
+              })}
+            </div>
+
+            {/* bottom */}
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:"auto"}}>
+              <div style={{display:"flex",alignItems:"center",gap:6,background:"#f7931a10",border:"1px solid #f7931a25",borderRadius:20,padding:"4px 12px"}}>
+                <span style={{color:"#f7931a",fontWeight:700,fontSize:"min(3vw,12px)"}}>₿</span>
+                <div>
+                  <div style={{fontSize:"min(2vw,9px)",color:"#ffffff30",letterSpacing:1}}>BITCOIN NOW</div>
+                  <div style={{fontSize:"min(2.5vw,11px)",fontWeight:700}}>{btcStr}</div>
+                </div>
+              </div>
+              <span style={{fontSize:"min(2vw,9px)",color:"#ffffff20",letterSpacing:2,fontFamily:"monospace"}}>@CIMM_1</span>
+            </div>
+          </div>
+        </div>
+
+        <button onClick={()=>{
+          const card=document.getElementById("macroCard");
+          if(!card)return;
+          html2canvas(card,{scale:2,useCORS:true,backgroundColor:null}).then(canvas=>{
+            const a=document.createElement("a");
+            a.download="CIMM_"+ev.type+"_infographic.png";
+            a.href=canvas.toDataURL("image/png");
+            a.click();
+          });
+        }} style={{width:"100%",padding:"12px",marginBottom:10,background:"linear-gradient(135deg,#1e40af,#3b82f6)",border:"none",borderRadius:10,color:"#fff",fontWeight:700,fontSize:14,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
+          <span style={{fontSize:16}}>⬇️</span> Download PNG
+        </button>
+        <div style={{background:"#ffffff08",borderRadius:10,padding:"10px 14px",fontSize:11,color:"#ffffff45",lineHeight:1.7}}>
+          📸 <strong style={{color:"#ffffff70"}}>Screenshot လုပ်နည်း:</strong><br/>
+          📱 Phone: Power + Volume Down &nbsp;|&nbsp; 💻 Mac: Cmd+Shift+4 &nbsp;|&nbsp; 🖥️ Win: Win+Shift+S
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════
+   CONTENT TRACKER MODAL
+══════════════════════════════════════════════════ */
+function ContentTrackerModal({notes, setNotes, onClose}){
+  const [form,setForm]=React.useState({date:"",topic:"",type:"Facebook",status:"Planned",note:""});
+  const [editIdx,setEditIdx]=React.useState(null);
+  const TYPES=["Facebook","Binance Square","Telegram","Instagram","YouTube"];
+  const STATUSES=[{v:"Planned",c:"#f59e0b"},{v:"Ready",c:"#38bdf8"},{v:"Posted",c:"#22c55e"},{v:"Skip",c:"#ffffff30"}];
+  const today=new Date().toISOString().slice(0,10);
+
+  const save=()=>{
+    if(!form.date||!form.topic)return;
+    const entry={...form,id:Date.now()};
+    if(editIdx!==null){
+      const n=[...notes];n[editIdx]=entry;setNotes(n);setEditIdx(null);
+    } else {
+      setNotes(n=>[...n,entry].sort((a,b)=>a.date.localeCompare(b.date)));
+    }
+    setForm({date:"",topic:"",type:"Facebook",status:"Planned",note:""});
+  };
+
+  const del=(i)=>setNotes(n=>n.filter((_,idx)=>idx!==i));
+  const edit=(i)=>{setForm({...notes[i]});setEditIdx(i);};
+  const cycleStatus=(i)=>{
+    const order=["Planned","Ready","Posted","Skip"];
+    const curr=notes[i].status;
+    const next=order[(order.indexOf(curr)+1)%order.length];
+    const n=[...notes];n[i]={...n[i],status:next};setNotes(n);
+  };
+
+  const statColor=(s)=>STATUSES.find(x=>x.v===s)?.c||"#ffffff30";
+
+  const grouped=notes.reduce((acc,n,i)=>{
+    if(!acc[n.date])acc[n.date]=[];
+    acc[n.date].push({...n,_i:i});
+    return acc;
+  },{});
+
+  return(
+    <div className="fadeIn" onClick={onClose} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.85)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",zIndex:1000,padding:"16px 12px 30px",backdropFilter:"blur(6px)",overflowY:"auto"}}>
+      <div className="fadeUp" onClick={e=>e.stopPropagation()} style={{width:"100%",maxWidth:560,display:"flex",flexDirection:"column",gap:12}}>
+
+        {/* Header */}
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div>
+            <div style={{fontSize:16,fontWeight:700,color:"#fff"}}>📝 Content Tracker</div>
+            <div style={{fontSize:11,color:"#ffffff35",marginTop:2}}>Post plan မှတ်သားရာ · Auto-Save ဖြစ်နေတယ် · Browser ပိတ်လည်း မပျောက်</div>
+          </div>
+          <button onClick={onClose} className="btn" style={{background:"#ffffff15",border:"none",color:"#fff",cursor:"pointer",borderRadius:"50%",width:30,height:30,fontSize:18,display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
+        </div>
+
+        {/* Add Form */}
+        <div style={{background:"#111118",borderRadius:14,padding:16,border:"1px solid #22c55e20",boxShadow:"0 0 20px #22c55e08"}}>
+          <div style={{fontSize:11,color:"#22c55e",fontWeight:700,letterSpacing:2,marginBottom:12}}>{editIdx!==null?"✏️ EDIT POST":"➕ ADD POST"}</div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:8}}>
+            <div>
+              <div style={{fontSize:9,color:"#ffffff30",letterSpacing:1,marginBottom:4}}>DATE *</div>
+              <input type="date" value={form.date} onChange={e=>setForm(f=>({...f,date:e.target.value}))} min={today}
+                style={{width:"100%",padding:"8px 10px",background:"#0a0a12",border:"1px solid #ffffff15",borderRadius:8,color:"#fff",fontSize:12,outline:"none"}}/>
+            </div>
+            <div>
+              <div style={{fontSize:9,color:"#ffffff30",letterSpacing:1,marginBottom:4}}>PLATFORM</div>
+              <select value={form.type} onChange={e=>setForm(f=>({...f,type:e.target.value}))}
+                style={{width:"100%",padding:"8px 10px",background:"#0a0a12",border:"1px solid #ffffff15",borderRadius:8,color:"#fff",fontSize:12,outline:"none"}}>
+                {TYPES.map(t=><option key={t}>{t}</option>)}
+              </select>
+            </div>
+          </div>
+          <div style={{marginBottom:8}}>
+            <div style={{fontSize:9,color:"#ffffff30",letterSpacing:1,marginBottom:4}}>POST TOPIC *</div>
+            <input type="text" value={form.topic} onChange={e=>setForm(f=>({...f,topic:e.target.value}))} placeholder="eg: CPI reaction, BTC $1M infographic..."
+              style={{width:"100%",padding:"8px 10px",background:"#0a0a12",border:"1px solid #ffffff15",borderRadius:8,color:"#fff",fontSize:12,outline:"none"}}/>
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:10}}>
+            <div>
+              <div style={{fontSize:9,color:"#ffffff30",letterSpacing:1,marginBottom:4}}>STATUS</div>
+              <select value={form.status} onChange={e=>setForm(f=>({...f,status:e.target.value}))}
+                style={{width:"100%",padding:"8px 10px",background:"#0a0a12",border:"1px solid #ffffff15",borderRadius:8,color:"#fff",fontSize:12,outline:"none"}}>
+                {STATUSES.map(s=><option key={s.v}>{s.v}</option>)}
+              </select>
+            </div>
+            <div>
+              <div style={{fontSize:9,color:"#ffffff30",letterSpacing:1,marginBottom:4}}>NOTE (optional)</div>
+              <input type="text" value={form.note} onChange={e=>setForm(f=>({...f,note:e.target.value}))} placeholder="eg: CPI result ထွက်ရင်ရေး"
+                style={{width:"100%",padding:"8px 10px",background:"#0a0a12",border:"1px solid #ffffff15",borderRadius:8,color:"#fff",fontSize:12,outline:"none"}}/>
+            </div>
+          </div>
+          <div style={{display:"flex",gap:8}}>
+            <button onClick={save} className="btn" style={{flex:1,padding:"10px",background:"linear-gradient(135deg,#22c55e,#16a34a)",border:"none",borderRadius:10,color:"#fff",fontWeight:700,fontSize:13,cursor:"pointer"}}>
+              {editIdx!==null?"✅ Update":"➕ Add Post"}
+            </button>
+            {editIdx!==null&&<button onClick={()=>{setEditIdx(null);setForm({date:"",topic:"",type:"Facebook",status:"Planned",note:"",});}} className="btn"
+              style={{padding:"10px 16px",background:"#ffffff10",border:"none",borderRadius:10,color:"#fff",fontWeight:600,fontSize:12,cursor:"pointer"}}>Cancel</button>}
+          </div>
+        </div>
+
+        {/* Stats bar */}
+        {notes.length>0&&(()=>{
+          const counts=STATUSES.reduce((a,s)=>{a[s.v]=notes.filter(n=>n.status===s.v).length;return a},{});
+          return<div style={{display:"flex",flexDirection:"column",gap:8}}>
+            <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+              {STATUSES.map(s=>counts[s.v]>0&&<div key={s.v} style={{padding:"4px 12px",borderRadius:20,background:s.c+"18",border:"1px solid "+s.c+"35",fontSize:11,color:s.c,fontWeight:700}}>{s.v}: {counts[s.v]}</div>)}
+            </div>
+            <div style={{display:"flex",gap:7}}>
+              <button onClick={()=>{
+                const esc=v=>(v||"").replace(/"/g,"");
+                const csv=["Date,Platform,Topic,Status,Note",...notes.map(n=>n.date+","+esc(n.type)+","+esc(n.topic)+","+esc(n.status)+","+esc(n.note))].join("\n");
+                const a=document.createElement("a");
+                a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(csv);
+                a.download="cimm_content_plan.csv";a.click();
+              }} className="btn" style={{padding:"5px 12px",borderRadius:7,border:"1px solid #ffffff20",background:"#ffffff08",color:"#ffffffaa",fontSize:11,cursor:"pointer",fontWeight:600}}>📥 Export CSV</button>
+              <button onClick={()=>{if(window.confirm("Post မှတ်တမ်း အားလုံး ဖျက်မလား?")){setNotes([]);}}} className="btn" style={{padding:"5px 12px",borderRadius:7,border:"1px solid #ef444430",background:"#ef444410",color:"#ef4444",fontSize:11,cursor:"pointer",fontWeight:600}}>🗑️ Clear All</button>
+            </div>
+          </div>;
+        })()}
+
+        {/* Notes list grouped by date */}
+        {notes.length===0?
+          <div style={{textAlign:"center",padding:"30px 0",color:"#ffffff15",fontSize:14}}>Post plan မရှိသေးပါ · ထည့်ပါ ↑</div>:
+          Object.entries(grouped).map(([date,items])=>(
+            <div key={date}>
+              <div style={{fontSize:10,color:"#ffffff30",fontWeight:700,letterSpacing:2,marginBottom:6,textTransform:"uppercase"}}>
+                📅 {new Date(date+"T00:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}
+                {date===today&&<span style={{marginLeft:6,background:"#ef444422",color:"#ef4444",padding:"1px 6px",borderRadius:4,fontSize:9}}>TODAY</span>}
+              </div>
+              {items.map((item)=>(
+                <div key={item._i} style={{background:"#12121f",borderRadius:10,padding:"10px 12px",marginBottom:7,border:"1px solid #ffffff08",display:"flex",alignItems:"center",gap:10}}>
+                  <button onClick={()=>cycleStatus(item._i)} className="btn" style={{padding:"3px 10px",borderRadius:20,border:"1px solid "+statColor(item.status)+"50",background:statColor(item.status)+"15",color:statColor(item.status),fontSize:10,fontWeight:700,cursor:"pointer",whiteSpace:"nowrap",flexShrink:0}}>
+                    {item.status}
+                  </button>
+                  <div style={{flex:1,minWidth:0}}>
+                    <div style={{fontSize:12,fontWeight:600,color:"#fff",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{item.topic}</div>
+                    <div style={{fontSize:10,color:"#ffffff40",marginTop:1}}>
+                      {item.type}{item.note&&" · "+item.note}
+                    </div>
+                  </div>
+                  <div style={{display:"flex",gap:5,flexShrink:0}}>
+                    <button onClick={()=>edit(item._i)} className="btn" style={{background:"#ffffff0a",border:"none",borderRadius:6,color:"#ffffff60",fontSize:12,cursor:"pointer",width:26,height:26,display:"flex",alignItems:"center",justifyContent:"center"}}>✏️</button>
+                    <button onClick={()=>del(item._i)} className="btn" style={{background:"#ef444415",border:"none",borderRadius:6,color:"#ef444480",fontSize:12,cursor:"pointer",width:26,height:26,display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════
+   CPI INFOGRAPHIC MODAL
+══════════════════════════════════════════════════ */
+function CPIInfModal({ev, btcLive, onClose}){
+  const [cpiVal,setCpiVal]=React.useState("");
+  const [scenario,setScenario]=React.useState(null);
+  const [btcStr,setBtcStr]=React.useState("~$69,000");
+
+  React.useEffect(()=>{
+    if(btcLive&&btcLive.price){
+      const p=btcLive.price;const c=btcLive.chg||0;
+      setBtcStr("$"+Math.round(p).toLocaleString()+" "+(c>=0?"▲":"▼")+" "+Math.abs(c).toFixed(2)+"%");
+    }
+  },[btcLive]);
+
+  const SCEN={
+    hot:{theme:"#ef4444",bg:"radial-gradient(ellipse at 30% 20%,#2d0808,#0a0a0f 60%)",pill:"🔴 HOTTER THAN EXPECTED",vTitle:"⚠️ HIGHER THAN FORECAST — BEARISH",vBody:"Inflation re-accelerated. Fed rate cuts pushed further out. Expect risk-off pressure on BTC short term.",fedCuts:{v:"Delayed",c:"#ef4444"},btcOut:{v:"Bearish ↓",c:"#ef4444"},riskOut:{v:"Risk-Off",c:"#ef4444"},usdOut:{v:"Stronger",c:"#22c55e"},trend:"↑"},
+    inline:{theme:"#f59e0b",bg:"radial-gradient(ellipse at 30% 20%,#1a1200,#0a0a0f 60%)",pill:"🟡 IN-LINE WITH FORECAST",vTitle:"⚖️ IN-LINE — NEUTRAL / WAIT & SEE",vBody:"CPI met expectations. No big surprise = no big move. Markets look to FOMC for next direction.",fedCuts:{v:"Uncertain",c:"#f59e0b"},btcOut:{v:"Sideways",c:"#f59e0b"},riskOut:{v:"Neutral",c:"#f59e0b"},usdOut:{v:"Stable",c:"#f59e0b"},trend:"→"},
+    cool:{theme:"#22c55e",bg:"radial-gradient(ellipse at 30% 20%,#002010,#0a0a0f 60%)",pill:"🟢 COOLER THAN EXPECTED",vTitle:"✅ LOWER THAN FORECAST — BULLISH",vBody:"Inflation cooling! Rate cut probability rises. Risk assets including BTC get a boost. Watch resistance next.",fedCuts:{v:"Sooner ✅",c:"#22c55e"},btcOut:{v:"Bullish ↑",c:"#22c55e"},riskOut:{v:"Risk-On",c:"#22c55e"},usdOut:{v:"Weaker",c:"#ef4444"},trend:"↓"},
+  };
+
+  const getKey=v=>{if(v>2.6)return"hot";if(v<2.4)return"cool";return"inline";};
+
+  const handleGen=(v)=>{
+    const n=v!==undefined?v:parseFloat(cpiVal);
+    if(isNaN(n)||n<=0)return;
+    if(v!==undefined)setCpiVal(String(v));
+    setScenario({key:getKey(n),val:n});
+  };
+
+  const s=scenario?SCEN[scenario.key]:null;
+  const col=s?s.theme:"#f7931a";
+
+  return(
+    <div className="fadeIn" onClick={onClose} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.88)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",zIndex:1000,padding:"12px 8px 20px",backdropFilter:"blur(6px)",overflowY:"auto"}}>
+      <div className="fadeUp" onClick={e=>e.stopPropagation()} style={{width:"100%",maxWidth:540,display:"flex",flexDirection:"column",gap:12}}>
+
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div style={{fontSize:15,fontWeight:700,color:"#fff"}}>⚡ CPI Reaction Infographic</div>
+          <button onClick={onClose} className="btn" style={{background:"#ffffff15",border:"none",color:"#fff",cursor:"pointer",borderRadius:"50%",width:30,height:30,fontSize:18,display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
+        </div>
+
+        <div style={{background:"#111118",borderRadius:14,padding:16,border:"1px solid #ffffff10"}}>
+          <div style={{fontSize:11,color:"#ffffff40",letterSpacing:2,marginBottom:10,fontWeight:600}}>ACTUAL CPI % ထည့်ပါ</div>
+          <div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap"}}>
+            <input value={cpiVal} onChange={e=>{setCpiVal(e.target.value);if(e.target.value&&!isNaN(parseFloat(e.target.value)))handleGen(parseFloat(e.target.value));}} type="number" step="0.1" min="0" max="9" placeholder="2.5"
+              style={{width:110,padding:"10px 14px",background:"#0a0a12",border:"1px solid "+col+"50",borderRadius:8,color:"#fff",fontSize:22,fontFamily:"monospace",outline:"none",textAlign:"center"}}/>
+            <div style={{display:"flex",gap:7,flexWrap:"wrap"}}>
+              {[[2.8,"#ef4444","🔴"],[2.5,"#f59e0b","🟡"],[2.1,"#22c55e","🟢"]].map(([v,c,em])=>(
+                <button key={v} onClick={()=>handleGen(v)} className="btn"
+                  style={{padding:"6px 12px",borderRadius:20,fontSize:12,cursor:"pointer",border:"1px solid "+c+"50",background:scenario&&Math.abs(scenario.val-v)<0.01?c+"30":"transparent",color:c,fontWeight:700}}>
+                  {em} {v}%
+                </button>
+              ))}
+            </div>
+          </div>
+          <div style={{fontSize:10,color:"#ffffff30",marginTop:8,letterSpacing:1}}>🟢 Cool &lt;2.4% · 🟡 In-line 2.4–2.6% · 🔴 Hot &gt;2.6% | Prev: 2.4%</div>
+        </div>
+
+        {/* CARD */}
+        <div id="cpiCard" style={{background:s?s.bg:"#0d0d18",width:"100%",aspectRatio:"1",borderRadius:14,position:"relative",overflow:"hidden",border:"1px solid "+col+"30",boxShadow:"0 0 40px "+col+"20",transition:"all .5s"}}>
+          {[[0,0,1,0],[0,1,1,0],[1,0,0,1],[1,1,0,1]].map(([tb,lr,bl,br],i)=>(
+            <div key={i} style={{position:"absolute",top:tb?undefined:14,bottom:tb?14:undefined,left:lr?undefined:14,right:lr?14:undefined,width:36,height:36,borderTop:!tb?"2px solid "+col+"60":undefined,borderBottom:tb?"2px solid "+col+"60":undefined,borderLeft:!lr?"2px solid "+col+"60":undefined,borderRight:lr?"2px solid "+col+"60":undefined,pointerEvents:"none",zIndex:5}}/>
+          ))}
+          <div style={{position:"absolute",top:14,left:52,right:52,height:1.5,background:"linear-gradient(90deg,transparent,"+col+",transparent)",zIndex:5}}/>
+
+          <div style={{padding:"5% 6%",height:"100%",display:"flex",flexDirection:"column",position:"relative",zIndex:2}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"3%"}}>
+              <div style={{display:"flex",alignItems:"center",gap:6}}>
+                <div style={{width:7,height:7,borderRadius:"50%",background:col,boxShadow:"0 0 8px "+col}}/>
+                <span style={{fontSize:"min(2.8vw,12px)",fontWeight:700,color:col,letterSpacing:2,textTransform:"uppercase"}}>Crypto Insider MM</span>
+              </div>
+              <span style={{fontSize:"min(2.2vw,10px)",color:"#ffffff25",border:"1px solid #ffffff10",padding:"2px 8px",borderRadius:3,letterSpacing:1}}>CPI · {ev?ev.desc:"FEB 2026"}</span>
+            </div>
+
+            <div style={{display:"inline-flex",alignItems:"center",background:col+"18",border:"1px solid "+col+"40",borderRadius:20,padding:"3px 14px",marginBottom:"3%",alignSelf:"flex-start"}}>
+              <span style={{fontSize:"min(2.8vw,12px)",fontWeight:700,color:col,letterSpacing:1}}>{s?s.pill:"📊 CPI DATA OUT"}</span>
+            </div>
+
+            <div style={{fontSize:"min(10vw,50px)",fontWeight:900,lineHeight:.9,color:"#fff",marginBottom:"2%",letterSpacing:.5}}>
+              FEBRUARY<br/>CPI: <span style={{color:col,transition:"color .4s"}}>{scenario?scenario.val.toFixed(1)+"%":"—"}</span>
+            </div>
+            <div style={{fontSize:"min(2.8vw,12px)",color:"#ffffff50",marginBottom:"3%",lineHeight:1.4}}>
+              {s?s.vBody.substring(0,85)+"…":"Number ထည့်ပြီး scenario ရွေးပါ"}
+            </div>
+
+            <div style={{display:"flex",alignItems:"flex-end",gap:"3%",marginBottom:"3%"}}>
+              <div>
+                <div style={{fontSize:"min(2vw,9px)",color:"#ffffff30",letterSpacing:2,marginBottom:2}}>ACTUAL</div>
+                <div style={{display:"flex",alignItems:"flex-end",gap:"2%"}}>
+                  <span style={{fontSize:"min(16vw,78px)",fontWeight:900,lineHeight:.9,color:col,textShadow:"0 0 40px "+col+"60",transition:"color .4s"}}>{scenario?scenario.val.toFixed(1):"—"}</span>
+                  <span style={{fontSize:"min(6vw,30px)",color:"#ffffff30",marginBottom:"3%"}}>%</span>
+                </div>
+              </div>
+              <div style={{fontSize:"min(5vw,26px)",color:"#ffffff20",marginBottom:"3%",fontWeight:700}}>→</div>
+              <div style={{textAlign:"center",marginBottom:"2%"}}>
+                <div style={{fontSize:"min(2vw,9px)",color:"#ffffff25",marginBottom:3,letterSpacing:1}}>PREV</div>
+                <div style={{fontSize:"min(5vw,24px)",color:"#ffffff35",fontWeight:700}}>2.4%</div>
+              </div>
+              <div style={{fontSize:"min(5vw,28px)",color:col,marginBottom:"3%",fontWeight:900,transition:"color .4s"}}>{s?s.trend:"—"}</div>
+              <div style={{textAlign:"center",marginBottom:"2%"}}>
+                <div style={{fontSize:"min(2vw,9px)",color:"#ffffff25",marginBottom:3,letterSpacing:1}}>FCST</div>
+                <div style={{fontSize:"min(5vw,24px)",color:"#ffffff35",fontWeight:700}}>2.5%</div>
+              </div>
+            </div>
+
+            {s&&<div style={{padding:"8px 12px",borderRadius:8,borderLeft:"4px solid "+col,background:col+"12",fontSize:"min(2.5vw,11px)",lineHeight:1.5,color:"#ffffffcc",marginBottom:"3%",transition:"all .4s"}}>
+              <div style={{fontWeight:800,fontSize:"min(3.2vw,14px)",letterSpacing:1,marginBottom:3,color:"#fff"}}>{s.vTitle}</div>
+              {s.vBody.substring(0,90)}…
+            </div>}
+            {!s&&<div style={{flex:1}}/>}
+
+            <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"2%",marginBottom:"3%"}}>
+              {[["🏛️","Fed Cuts",s?s.fedCuts:{v:"—",c:"#ffffff30"}],["₿","BTC",s?s.btcOut:{v:"—",c:"#ffffff30"}],["📈","Risk",s?s.riskOut:{v:"—",c:"#ffffff30"}],["💵","USD",s?s.usdOut:{v:"—",c:"#ffffff30"}]].map(([icon,label,d],i)=>(
+                <div key={i} style={{background:"#ffffff06",borderRadius:7,padding:"6px 3px",textAlign:"center",border:"1px solid #ffffff08"}}>
+                  <div style={{fontSize:"min(4vw,18px)"}}>{icon}</div>
+                  <div style={{fontSize:"min(1.8vw,9px)",color:"#ffffff30",letterSpacing:1,margin:"2px 0",textTransform:"uppercase"}}>{label}</div>
+                  <div style={{fontSize:"min(2.2vw,10px)",fontWeight:700,color:d.c,transition:"color .4s"}}>{d.v}</div>
+                </div>
+              ))}
+            </div>
+
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:"auto"}}>
+              <div style={{display:"flex",alignItems:"center",gap:6,background:"#f7931a10",border:"1px solid #f7931a25",borderRadius:20,padding:"4px 12px"}}>
+                <span style={{color:"#f7931a",fontWeight:700,fontSize:"min(3vw,12px)"}}>₿</span>
+                <div>
+                  <div style={{fontSize:"min(2vw,9px)",color:"#ffffff30",letterSpacing:1}}>BITCOIN NOW</div>
+                  <div style={{fontSize:"min(2.5vw,11px)",fontWeight:700}}>{btcStr}</div>
+                </div>
+              </div>
+              <span style={{fontSize:"min(2vw,9px)",color:"#ffffff20",letterSpacing:2,fontFamily:"monospace"}}>@CIMM_1</span>
+            </div>
+          </div>
+        </div>
+
+        <button onClick={()=>{
+          const card=document.getElementById("cpiCard");
+          if(!card)return;
+          html2canvas(card,{scale:2,useCORS:true,backgroundColor:null}).then(canvas=>{
+            const a=document.createElement("a");
+            a.download="CIMM_CPI_infographic.png";
+            a.href=canvas.toDataURL("image/png");
+            a.click();
+          });
+        }} style={{width:"100%",padding:"12px",marginBottom:10,background:"linear-gradient(135deg,#1e40af,#3b82f6)",border:"none",borderRadius:10,color:"#fff",fontWeight:700,fontSize:14,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
+          <span style={{fontSize:16}}>⬇️</span> Download PNG
+        </button>
+        <div style={{background:"#ffffff08",borderRadius:10,padding:"10px 14px",fontSize:11,color:"#ffffff45",lineHeight:1.7}}>
+          📸 <strong style={{color:"#ffffff70"}}>Screenshot လုပ်နည်း:</strong><br/>
+          📱 Phone: Power + Volume Down<br/>
+          💻 Mac: Cmd+Shift+4 → card ကို drag select<br/>
+          🖥️ Windows: Win+Shift+S
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════
+   POST MODAL
+══════════════════════════════════════════════════ */
+function PostModal({ev, btcLive, onClose}){
+  const [post, setPost] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(()=>{
+    if(ev && btcLive){
+      setPost(generatePost(ev, btcLive.price, btcLive.chg));
+    } else if(ev){
+      setPost(generatePost(ev, null, null));
+    }
+  },[ev]);
+
+  const copy = async()=>{
+    try{
+      await navigator.clipboard.writeText(post);
+      setCopied(true);
+      setTimeout(()=>setCopied(false), 2500);
+    }catch(e){
+      // fallback for older Safari
+      const ta=document.createElement("textarea");
+      ta.value=post;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.focus();ta.select();
+      document.execCommand("copy");document.body.removeChild(ta);
+      setCopied(true);setTimeout(()=>setCopied(false),2500);
+    }
+  };
+
+  const charCount = post.length;
+  const color = TC[ev?.type]||"#a78bfa";
+
+  return(
+    <div className="fadeIn" onClick={onClose}
+      style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.82)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:1002,padding:12,backdropFilter:"blur(8px)"}}>
+      <div className="fadeUp" onClick={e=>e.stopPropagation()}
+        style={{background:"#161625",borderRadius:20,width:"100%",maxWidth:520,boxShadow:`0 32px 80px rgba(0,0,0,0.9),0 0 0 1px ${color}30`,overflow:"hidden",display:"flex",flexDirection:"column",maxHeight:"90vh"}}>
+
+        {/* header */}
+        <div style={{padding:"16px 18px 12px",borderBottom:"1px solid #2a2a45",display:"flex",alignItems:"center",justifyContent:"space-between",flexShrink:0}}>
+          <div style={{display:"flex",alignItems:"center",gap:10}}>
+            <div style={{width:36,height:36,borderRadius:10,background:"#1877f218",border:"1px solid #1877f240",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18}}>f</div>
+            <div>
+              <div style={{fontSize:15,fontWeight:700,color:"#fff"}}>Facebook Post</div>
+              <div style={{fontSize:11,color:"#ffffff45",marginTop:1}}>
+                {IC[ev?.type]} {ev?.title} · {ev ? new Date(ev.date).toLocaleDateString("en-US",{month:"short",day:"numeric"}) : ""}
+              </div>
+            </div>
+          </div>
+          <button onClick={onClose} className="btn" style={{background:"#ffffff12",border:"none",color:"#ffffff70",cursor:"pointer",borderRadius:"50%",width:30,height:30,fontSize:17,display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
+        </div>
+
+        {/* hint */}
+        <div style={{padding:"10px 18px 0",flexShrink:0}}>
+          <div style={{background:`${color}12`,border:`1px solid ${color}25`,borderRadius:8,padding:"8px 12px",fontSize:11,color:"#ffffffaa",display:"flex",alignItems:"center",gap:8}}>
+            <span style={{fontSize:14}}>✏️</span>
+            <span>You can edit the post below before copying. BTC price auto-filled!</span>
+          </div>
+        </div>
+
+        {/* textarea */}
+        <div style={{flex:1,overflow:"auto",padding:"12px 18px"}}>
+          <textarea
+            value={post}
+            onChange={e=>setPost(e.target.value)}
+            style={{
+              width:"100%",minHeight:320,background:"#0f0f1a",color:"#ffffffdd",
+              borderRadius:10,padding:"14px",fontSize:12,lineHeight:1.7,
+              border:`1px solid ${color}20`,fontFamily:"-apple-system,sans-serif",
+            }}
+          />
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:6}}>
+            <span style={{fontSize:10,color:"#ffffff25"}}>{charCount} characters</span>
+            <span style={{fontSize:10,color:charCount>63206?"#f87171":"#ffffff25"}}>
+              {charCount>63206?"⚠️ Too long for Facebook":"✓ Within Facebook limit"}
+            </span>
+          </div>
+        </div>
+
+        {/* actions */}
+        <div style={{padding:"10px 18px 18px",borderTop:"1px solid #ffffff08",display:"flex",gap:10,flexShrink:0}}>
+          <button onClick={()=>setPost(generatePost(ev,btcLive?.price,btcLive?.chg))}
+            className="btn" style={{flex:1,padding:"11px",background:"#ffffff08",border:"1px solid #ffffff12",borderRadius:10,color:"#ffffff70",fontWeight:600,fontSize:12,cursor:"pointer"}}>
+            🔄 Reset
+          </button>
+          <button onClick={copy}
+            className="btn"
+            style={{flex:2,padding:"11px",background:copied?`#34d39922`:`${color}22`,border:`1px solid ${copied?"#34d39950":color+"50"}`,borderRadius:10,color:copied?"#34d399":color,fontWeight:700,fontSize:13,cursor:"pointer",transition:"all .2s"}}>
+            {copied ? "✅ Copied to Clipboard!" : "📋 Copy Post"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════
+   SVG CHART
+══════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════
+   CANDLE CHART
+══════════════════════════════════════════════════ */
+function CandleChart({ohlc, color, width=520, height=210}){
+  const svgRef=useRef(null);
+  const [hover,setHover]=useState(null);
+  if(!ohlc||ohlc.length<2)return(
+    <div style={{height,display:"flex",alignItems:"center",justifyContent:"center",color:"#ffffff25",fontSize:12}}>
+      <span className="spin" style={{marginRight:8,fontSize:16}}>⟳</span>Loading chart...
+    </div>
+  );
+  const pad={t:20,r:60,b:28,l:6};
+  const W=width-pad.l-pad.r, H=height-pad.t-pad.b;
+  const allPx=ohlc.flatMap(c=>[c[2],c[3]]);
+  const minP=Math.min(...allPx), maxP=Math.max(...allPx), pRange=maxP-minP||1;
+  const toX=i=>(i/(ohlc.length-1))*(W-8)+pad.l+4;
+  const toY=p=>H-((p-minP)/pRange)*H+pad.t;
+  const cw=Math.max(2, Math.min(10, Math.floor((W/(ohlc.length+1))*0.65)));
+  const yTicks=[0,.2,.4,.6,.8,1].map(t=>({y:toY(minP+t*pRange),val:minP+t*pRange}));
+  const xStep=Math.max(1,Math.floor(ohlc.length/5));
+
+  const onMove=e=>{
+    const svg=svgRef.current;if(!svg)return;
+    const rect=svg.getBoundingClientRect();
+    const cx=e.touches?e.touches[0].clientX:e.clientX;
+    const xRel=(cx-rect.left-pad.l-4)*(width/rect.width);
+    const idx=Math.max(0,Math.min(ohlc.length-1,Math.round((xRel/(W-8))*(ohlc.length-1))));
+    setHover({idx,...{ts:ohlc[idx][0],o:ohlc[idx][1],h:ohlc[idx][2],l:ohlc[idx][3],c:ohlc[idx][4]}});
+  };
+
+  const hC=hover?ohlc[hover.idx]:null;
+
+  return(
+    <div style={{position:"relative",userSelect:"none"}}>
+      {hover&&<div style={{position:"absolute",top:-2,left:0,right:0,textAlign:"center",fontSize:11,color:"#fff",fontWeight:600,pointerEvents:"none",zIndex:2}}>
+        <span style={{color:hC[4]>=hC[1]?"#34d399":"#f87171",marginRight:6}}>
+          {hC[4]>=hC[1]?"▲":"▼"} {fp(hC[4])}
+        </span>
+        <span style={{color:"#ffffff35",fontSize:10,fontWeight:400}}>
+          O:{fp(hC[1])} H:{fp(hC[2])} L:{fp(hC[3])} C:{fp(hC[4])}
+        </span>
+        <span style={{color:"#ffffff25",marginLeft:8,fontWeight:400,fontSize:9}}>
+          {new Date(hC[0]).toLocaleDateString("en-US",{month:"short",day:"numeric",hour:"numeric"})}
+        </span>
+      </div>}
+
+      <svg ref={svgRef} width={width} height={height} viewBox={`0 0 ${width} ${height}`}
+        style={{display:"block",width:"100%",height:"auto",cursor:"crosshair"}}
+        onMouseMove={onMove} onMouseLeave={()=>setHover(null)}
+        onTouchMove={e=>{e.preventDefault();onMove(e);}} onTouchEnd={()=>setHover(null)}>
+
+        {/* Grid lines + Y labels */}
+        {yTicks.map((t,i)=>(
+          <g key={i}>
+            <line x1={pad.l} y1={t.y} x2={W+pad.l} y2={t.y} stroke="#ffffff07" strokeWidth="1"/>
+            <text x={width-pad.r+8} y={t.y+4} fill="#ffffff35" fontSize="9" fontFamily="monospace">
+              {t.val>=1000?(t.val/1000).toFixed(t.val>=100000?0:1)+"K":t.val.toFixed(2)}
+            </text>
+          </g>
+        ))}
+
+        {/* X labels */}
+        {ohlc.filter((_,i)=>i%xStep===0||i===ohlc.length-1).map((c,i)=>(
+          <text key={i} x={toX(ohlc.indexOf(c))} y={height-5} fill="#ffffff28"
+            fontSize="9" textAnchor="middle" fontFamily="monospace">
+            {new Date(c[0]).toLocaleDateString("en-US",{month:"short",day:"numeric"})}
+          </text>
+        ))}
+
+        {/* Candles */}
+        {ohlc.map((c,i)=>{
+          const [ts,o,h,l,cl]=c;
+          const isUp=cl>=o;
+          const col=isUp?"#34d399":"#f87171";
+          const x=toX(i);
+          const bodyTop=toY(Math.max(o,cl));
+          const bodyBot=toY(Math.min(o,cl));
+          const bodyH=Math.max(1,bodyBot-bodyTop);
+          const isHovered=hover&&hover.idx===i;
+          return(
+            <g key={i} opacity={isHovered?1:0.85}>
+              {/* Wick */}
+              <line x1={x} y1={toY(h)} x2={x} y2={toY(l)}
+                stroke={col} strokeWidth={isHovered?1.5:1} opacity={0.7}/>
+              {/* Body */}
+              <rect x={x-cw/2} y={bodyTop} width={cw} height={bodyH}
+                fill={isUp?col+"cc":"transparent"}
+                stroke={col} strokeWidth={isHovered?1.5:1}
+                rx="0.5"/>
+              {/* Hover highlight */}
+              {isHovered&&<rect x={x-cw/2-2} y={pad.t} width={cw+4} height={H}
+                fill={col+"10"} rx="2"/>}
+            </g>
+          );
+        })}
+
+        {/* Current price line */}
+        {!hover&&ohlc.length>0&&(()=>{
+          const last=ohlc[ohlc.length-1];
+          const y=toY(last[4]);
+          const isUp=last[4]>=last[1];
+          const lc=isUp?"#34d399":"#f87171";
+          return(
+            <g>
+              <line x1={pad.l} y1={y} x2={W+pad.l} y2={y}
+                stroke={lc} strokeWidth="1" strokeDasharray="4,4" opacity="0.4"/>
+              <rect x={width-pad.r+4} y={y-8} width={44} height={16}
+                fill={lc+"22"} stroke={lc+"60"} strokeWidth="1" rx="3"/>
+              <text x={width-pad.r+26} y={y+4} fill={lc} fontSize="8"
+                textAnchor="middle" fontFamily="monospace" fontWeight="700">
+                {fp(last[4])}
+              </text>
+            </g>
+          );
+        })()}
+
+        {/* Hover crosshair */}
+        {hover&&hC&&(()=>{
+          const x=toX(hover.idx);
+          const y=toY(hC[4]);
+          const isUp=hC[4]>=hC[1];
+          const lc=isUp?"#34d399":"#f87171";
+          return(
+            <g>
+              <line x1={x} y1={pad.t} x2={x} y2={H+pad.t}
+                stroke="#ffffff18" strokeWidth="1" strokeDasharray="3,3"/>
+              <line x1={pad.l} y1={y} x2={W+pad.l} y2={y}
+                stroke="#ffffff12" strokeWidth="1" strokeDasharray="3,3"/>
+              <circle cx={x} cy={y} r="3.5" fill={lc} stroke="#0f0f1a" strokeWidth="2"/>
+            </g>
+          );
+        })()}
+      </svg>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════
+   LINE CHART (for sidebar sparklines)
+══════════════════════════════════════════════════ */
+function PriceChart({data,color,width=520,height=185}){
+  const svgRef=useRef(null);
+  const [hover,setHover]=useState(null);
+  if(!data||data.length<2)return(
+    <div style={{height,display:"flex",alignItems:"center",justifyContent:"center",color:"#ffffff25",fontSize:12}}>
+      <span className="spin" style={{marginRight:8,fontSize:16}}>⟳</span>Loading chart...
+    </div>
+  );
+  const prices=data.map(d=>d[1]),times=data.map(d=>d[0]);
+  const minP=Math.min(...prices),maxP=Math.max(...prices),range=maxP-minP||1;
+  const pad={t:16,r:56,b:26,l:6};
+  const W=width-pad.l-pad.r,H=height-pad.t-pad.b;
+  const isUp=prices[prices.length-1]>=prices[0];
+  const lc=isUp?"#34d399":"#f87171";
+  const toX=i=>(i/(prices.length-1))*W+pad.l;
+  const toY=p=>H-((p-minP)/range)*H+pad.t;
+  const pts=prices.map((p,i)=>`${toX(i).toFixed(1)},${toY(p).toFixed(1)}`);
+  const linePath="M"+pts.join("L");
+  const areaPath=linePath+`L${toX(prices.length-1).toFixed(1)},${(H+pad.t).toFixed(1)}L${toX(0).toFixed(1)},${(H+pad.t).toFixed(1)}Z`;
+  const yTicks=[0,.25,.5,.75,1].map(t=>({y:toY(minP+t*range),val:minP+t*range}));
+  const xStep=Math.max(1,Math.floor(prices.length/4));
+  const xTicks=prices.map((_,i)=>i).filter(i=>i%xStep===0||i===prices.length-1);
+  const gid="g"+color.replace(/[^a-z0-9]/gi,"");
+  const onMove=e=>{
+    const svg=svgRef.current;if(!svg)return;
+    const rect=svg.getBoundingClientRect();
+    const clientX=e.touches?e.touches[0].clientX:e.clientX;
+    const xRel=(clientX-rect.left-pad.l)*(width/rect.width);
+    const idx=Math.max(0,Math.min(prices.length-1,Math.round((xRel/W)*(prices.length-1))));
+    setHover({idx,x:toX(idx),y:toY(prices[idx]),price:prices[idx],time:times[idx]});
+  };
+  return(
+    <div style={{position:"relative",userSelect:"none"}}>
+      {hover&&<div style={{position:"absolute",top:-26,left:0,right:0,textAlign:"center",fontSize:11,color:"#fff",fontWeight:600,pointerEvents:"none"}}>
+        <span style={{color:lc}}>{fp(hover.price)}</span>
+        <span style={{color:"#ffffff45",marginLeft:8,fontWeight:400}}>{new Date(hover.time).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>
+      </div>}
+      <svg ref={svgRef} width={width} height={height} viewBox={`0 0 ${width} ${height}`}
+        style={{display:"block",width:"100%",height:"auto",cursor:"crosshair"}}
+        onMouseMove={onMove} onMouseLeave={()=>setHover(null)}
+        onTouchMove={e=>{e.preventDefault();onMove(e);}} onTouchEnd={()=>setHover(null)}>
+        <defs>
+          <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={lc} stopOpacity="0.18"/>
+            <stop offset="100%" stopColor={lc} stopOpacity="0"/>
+          </linearGradient>
+        </defs>
+        {yTicks.map((t,i)=>(<g key={i}>
+          <line x1={pad.l} y1={t.y} x2={W+pad.l} y2={t.y} stroke="#ffffff08" strokeWidth="1"/>
+          <text x={width-pad.r+7} y={t.y+4} fill="#ffffff35" fontSize="9" fontFamily="monospace">
+            {t.val>=1000?(t.val/1000).toFixed(t.val>=10000?0:1)+"K":t.val>=1?t.val.toFixed(2):t.val.toFixed(4)}
+          </text>
+        </g>))}
+        {xTicks.map(i=>(<text key={i} x={toX(i)} y={height-4} fill="#ffffff30" fontSize="9" textAnchor="middle" fontFamily="monospace">
+          {new Date(times[i]).toLocaleDateString("en-US",{month:"short",day:"numeric"})}
+        </text>))}
+        <path d={areaPath} fill={`url(#${gid})`}/>
+        <path d={linePath} fill="none" stroke={lc} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+        {hover?(<>
+          <line x1={hover.x} y1={pad.t} x2={hover.x} y2={H+pad.t} stroke="#ffffff20" strokeWidth="1" strokeDasharray="3,3"/>
+          <circle cx={hover.x} cy={hover.y} r="4.5" fill={lc} stroke="#0f0f1a" strokeWidth="2.5"/>
+        </>):(<>
+          <line x1={pad.l} y1={toY(prices[prices.length-1])} x2={W+pad.l} y2={toY(prices[prices.length-1])} stroke={lc} strokeWidth="1" strokeDasharray="4,4" opacity="0.35"/>
+          <circle cx={toX(prices.length-1)} cy={toY(prices[prices.length-1])} r="4" fill={lc} stroke="#0f0f1a" strokeWidth="2.5"/>
+        </>)}
+      </svg>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════
+   COIN CHART MODAL
+══════════════════════════════════════════════════ */
+function CoinChartModal({coin,prices,onClose}){
+  const [range,setRange]=useState(1);
+  const [chartType,setChartType]=useState("candle");
+  const [ohlcData,setOhlcData]=useState(null);
+  const [lineData,setLineData]=useState(null);
+  const [loading,setLoading]=useState(false);
+  const [dayData,setDayData]=useState(null);
+  const [retryKey,setRetryKey]=useState(0);
+  const RANGES=[{l:"1D",d:1},{l:"7D",d:7},{l:"1M",d:30},{l:"3M",d:90},{l:"1Y",d:365}];
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+  const buildPseudoOhlc=(pts,rng)=>{
+    if(!pts||pts.length<4)return null;
+    const n=rng<=1?24:rng<=7?42:rng<=30?30:rng<=90?45:60;
+    const size=Math.max(1,Math.floor(pts.length/n));
+    const out=[];
+    for(let i=0;i<pts.length;i+=size){
+      const chunk=pts.slice(i,i+size);
+      if(!chunk.length)continue;
+      const vals=chunk.map(p=>p[1]);
+      out.push([chunk[0][0],vals[0],Math.max(...vals),Math.min(...vals),vals[vals.length-1]]);
+    }
+    return out.length>=4?out:null;
+  };
+
+  const buildSimulated=(curP,chgPct,rng)=>{
+    if(!curP)return null;
+    const n=rng<=1?48:rng<=7?84:rng<=30?60:90;
+    const now=Date.now();
+    const startP=curP/(1+(chgPct||0)/100);
+    const stepMs=(rng*24*3600*1000)/n;
+    const pts=[];let price=startP;
+    const trend=(curP-startP)/n;
+    for(let i=0;i<=n;i++){
+      price=Math.max(price*0.5,price+trend+(Math.random()-0.49)*curP*0.004);
+      pts.push([now-(n-i)*stepMs,price]);
+    }
+    pts[pts.length-1][1]=curP;
+    return pts;
+  };
+
+  useEffect(()=>{
+    if(!coin)return;
+    setLoading(true);setOhlcData(null);setLineData(null);setDayData(null);
+    const cp=prices[coin.id];
+    const chg=cp?.usd_24h_change||0;
+    (async()=>{
+      await sleep(150);
+      let linePs=null;
+      // 1) line chart data
+      try{
+        const iv=range<=1?"hourly":"daily";
+        const rl=await fetch(`https://api.coingecko.com/api/v3/coins/${coin.id}/market_chart?vs_currency=usd&days=${range}&interval=${iv}`);
+        if(rl.ok){const ld=await rl.json();if(ld.prices?.length>2){linePs=ld.prices;setLineData(ld.prices);}}
+        else if(rl.status===429){
+          await sleep(2500);
+          const rl2=await fetch(`https://api.coingecko.com/api/v3/coins/${coin.id}/market_chart?vs_currency=usd&days=${range}&interval=${iv}`);
+          if(rl2.ok){const ld=await rl2.json();if(ld.prices?.length>2){linePs=ld.prices;setLineData(ld.prices);}}
+        }
+      }catch(e){}
+      // 2) simulate if API still dead
+      if(!linePs&&cp?.usd){
+        const sim=buildSimulated(cp.usd,chg,range);
+        if(sim){linePs=sim;setLineData(sim);}
+      }
+      // 3) OHLC candles (stagger 450ms)
+      await sleep(450);
+      let gotOhlc=false;
+      if(range<=7&&linePs){
+        try{
+          const ro=await fetch(`https://api.coingecko.com/api/v3/coins/${coin.id}/ohlc?vs_currency=usd&days=${range}`);
+          if(ro.ok){const od=await ro.json();if(Array.isArray(od)&&od.length>4){setOhlcData(od);gotOhlc=true;}}
+        }catch(e){}
+      }
+      if(!gotOhlc&&linePs){const pseudo=buildPseudoOhlc(linePs,range);if(pseudo)setOhlcData(pseudo);}
+      // 4) 24h stats (stagger 400ms)
+      await sleep(400);
+      if(range===1&&linePs){setDayData(linePs);}
+      else{
+        try{
+          const r=await fetch(`https://api.coingecko.com/api/v3/coins/${coin.id}/market_chart?vs_currency=usd&days=1&interval=hourly`);
+          if(r.ok){const d=await r.json();if(d.prices?.length>2)setDayData(d.prices);}
+          else if(cp?.usd){const s=buildSimulated(cp.usd,chg,1);if(s)setDayData(s);}
+        }catch(e){if(cp?.usd){const s=buildSimulated(cp.usd,chg,1);if(s)setDayData(s);}}
+      }
+      setLoading(false);
+    })();
+  },[coin?.id,range,retryKey]);
+
+  if(!coin)return null;
+  const p=prices[coin.id];
+  const chg=p?.usd_24h_change,up=(chg||0)>=0;
+  const h24prices=dayData?dayData.map(d=>d[1]):[];
+  const high24=h24prices.length?Math.max(...h24prices):null;
+  const low24=h24prices.length?Math.min(...h24prices):null;
+  const linePs=lineData?lineData.map(d=>d[1]):[];
+  const rangeHi=linePs.length?Math.max(...linePs):null;
+  const rangeLo=linePs.length?Math.min(...linePs):null;
+  const rangeOpen=linePs.length?linePs[0]:null;
+  const rangeChg=(rangeOpen&&p)?((p.usd-rangeOpen)/rangeOpen)*100:null;
+
+  const stats=[
+    {l:"24H HIGH",v:fp(high24),c:"#34d399"},{l:"24H LOW",v:fp(low24),c:"#f87171"},
+    {l:"MKT CAP",v:fb(p?.usd_market_cap),c:"#a78bfa"},{l:"VOLUME",v:fb(p?.usd_24h_vol),c:"#38bdf8"},
+    {l:"RANGE HI",v:fp(rangeHi),c:"#34d399"},{l:"RANGE LO",v:fp(rangeLo),c:"#f87171"},
+    {l:"OPEN",v:fp(rangeOpen),c:"#ffffff70"},{l:"NOW",v:fp(p?.usd),c:coin.color},
+  ];
+
+  const activeOhlc=ohlcData;
+  const activeData=chartType==="candle"?activeOhlc:lineData;
+
+  return(
+    <div className="fadeIn" onClick={onClose} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.78)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:1001,padding:12,backdropFilter:"blur(6px)"}}>
+      <div className="fadeUp" onClick={e=>e.stopPropagation()} style={{background:"#161625",borderRadius:20,width:"100%",maxWidth:580,boxShadow:`0 32px 80px rgba(0,0,0,0.85),0 0 0 1px ${coin.color}25`,overflow:"hidden"}}>
+
+        {/* Header */}
+        <div style={{padding:"16px 20px 12px",borderBottom:"1px solid #2a2a45",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+          <div style={{display:"flex",alignItems:"center",gap:12}}>
+            <div style={{width:46,height:46,borderRadius:"50%",background:coin.color+"20",border:`2px solid ${coin.color}50`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:22,color:coin.color,fontWeight:800,flexShrink:0}}>{coin.icon}</div>
+            <div>
+              <div style={{display:"flex",alignItems:"baseline",gap:8}}>
+                <span style={{fontSize:20,fontWeight:800,color:"#fff"}}>{coin.sym}</span>
+                <span style={{fontSize:12,color:"#ffffff40"}}>{coin.name}</span>
+              </div>
+              <div style={{display:"flex",alignItems:"center",gap:8,marginTop:2}}>
+                <span style={{fontSize:22,fontWeight:700,color:"#fff",letterSpacing:"-0.5px"}}>{p?fp(p.usd):"—"}</span>
+                {p&&<span style={{fontSize:12,fontWeight:700,color:up?"#34d399":"#f87171",background:up?"#34d39915":"#f8717115",padding:"2px 8px",borderRadius:5}}>{up?"▲ +":"▼ "}{Math.abs(chg||0).toFixed(2)}%</span>}
+              </div>
+            </div>
+          </div>
+          <button onClick={onClose} className="btn" style={{background:"#ffffff12",border:"none",color:"#ffffff70",cursor:"pointer",borderRadius:"50%",width:32,height:32,fontSize:18,display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
+        </div>
+
+        {/* Range tabs + chart type toggle */}
+        <div style={{display:"flex",alignItems:"center",gap:2,padding:"8px 14px 0",borderBottom:"1px solid #2a2a45",flexWrap:"wrap",rowGap:4}}>
+          {RANGES.map(r=>(<button key={r.d} className={`rtab${range===r.d?" active":""}`} onClick={()=>setRange(r.d)}>{r.l}</button>))}
+          <div style={{flex:1}}/>
+          {/* Chart type toggle */}
+          <div style={{display:"flex",background:"#ffffff08",borderRadius:7,padding:2,gap:1}}>
+            {[["candle","🕯️"],["line","〰️"]].map(([t,icon])=>(
+              <button key={t} onClick={()=>setChartType(t)} className="btn"
+                style={{padding:"3px 10px",borderRadius:5,border:"none",cursor:"pointer",fontSize:11,fontWeight:600,
+                  background:chartType===t?"#ffffff22":"transparent",
+                  color:chartType===t?"#fff":"#ffffff45"}}>
+                {icon} {t==="candle"?"Candle":"Line"}
+              </button>
+            ))}
+          </div>
+          {rangeChg!==null&&<span style={{fontSize:11,fontWeight:600,marginLeft:6,color:rangeChg>=0?"#34d399":"#f87171"}}>{rangeChg>=0?"▲ +":"▼ "}{Math.abs(rangeChg).toFixed(2)}% ({RANGES.find(r=>r.d===range)?.l})</span>}
+        </div>
+
+        {/* Chart area */}
+        <div style={{padding:"24px 10px 6px",minHeight:220}}>
+          {loading
+            ?<div style={{height:210,display:"flex",alignItems:"center",justifyContent:"center",color:"#ffffff25",fontSize:12}}><span className="spin" style={{marginRight:8,fontSize:16}}>⟳</span>Loading...</div>
+            :chartType==="candle"
+              ?activeOhlc&&activeOhlc.length>0
+                ?<CandleChart ohlc={activeOhlc} color={coin.color} width={540} height={210}/>
+                :<div style={{height:210,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:6,color:"#ffffff30",fontSize:11}}>
+                    <span style={{fontSize:20}}>📡</span>
+                    <span>Chart data မရရှိနိုင်ပါ</span>
+                    <span style={{fontSize:9,color:"#ffffff15"}}>API rate limit — ခဏစောင့်ပြီး retry လုပ်ပါ</span>
+                    <button onClick={()=>{setRetryKey(k=>k+1);}} style={{marginTop:4,padding:"4px 12px",background:"#ffffff10",border:"1px solid #ffffff20",borderRadius:6,color:"#ffffff60",fontSize:10,cursor:"pointer"}}>🔄 Retry</button>
+                    <button onClick={()=>{setChartType("line");}} style={{marginTop:2,padding:"4px 12px",background:"#ffffff10",border:"1px solid #ffffff20",borderRadius:6,color:"#ffffff60",fontSize:10,cursor:"pointer"}}>〰️ Line chart သုံးမယ်</button>
+                  </div>
+              :lineData&&lineData.length>0
+                ?<PriceChart data={lineData} color={coin.color} width={540} height={210}/>
+                :<div style={{height:210,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:6,color:"#ffffff30",fontSize:11}}>
+                    <span style={{fontSize:20}}>📡</span>
+                    <span>Chart data မရရှိနိုင်ပါ — retry လုပ်ပါ</span>
+                  </div>
+          }
+        </div>
+
+        {/* Stats grid */}
+        <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:7,padding:"6px 14px 14px"}}>
+          {stats.map(({l,v,c},i)=>(<div key={i} style={{background:"#0f0f1a",borderRadius:9,padding:"9px 10px",border:"1px solid #ffffff08"}}>
+            <div style={{fontSize:9,color:"#ffffff30",marginBottom:4,textTransform:"uppercase",letterSpacing:"0.5px",fontWeight:600}}>{l}</div>
+            <div style={{fontSize:12,fontWeight:700,color:c}}>{v}</div>
+          </div>))}
+        </div>
+        <div style={{textAlign:"center",padding:"0 0 10px",fontSize:10,color:"#ffffff18"}}>CoinGecko Free API · Candlestick OHLC · finger/hover to inspect</div>
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════
+   TICKER
+══════════════════════════════════════════════════ */
+function Ticker({prices,onCoinClick}){
+  const ok=Object.keys(prices).length>0;
+  if(!ok)return(<div style={{background:"#0a0a14",borderBottom:"1px solid #2a2a45",padding:"6px 0",textAlign:"center",fontSize:11,color:"#ffffff30",flexShrink:0}}><span className="spin" style={{marginRight:6}}>⟳</span>Connecting to CoinGecko...</div>);
+  const items=COINS.map(c=>{const p=prices[c.id];if(!p)return null;const chg=p.usd_24h_change,up=chg>=0;return(<span key={c.id} onClick={()=>onCoinClick(c)} style={{display:"inline-flex",alignItems:"center",gap:6,padding:"0 20px",borderRight:"1px solid #ffffff08",cursor:"pointer",whiteSpace:"nowrap"}}><span style={{color:c.color,fontWeight:800,fontSize:13}}>{c.icon}</span><span style={{color:"#ffffffcc",fontWeight:700,fontSize:11}}>{c.sym}</span><span style={{color:"#fff",fontWeight:600,fontSize:11}}>{fp(p.usd)}</span><span style={{fontSize:10,fontWeight:700,color:up?"#34d399":"#f87171",background:up?"#34d39915":"#f8717115",padding:"1px 6px",borderRadius:3}}>{up?"▲":""}{chg?.toFixed(2)}%</span></span>);}).filter(Boolean);
+  return(<div className="ticker-section" style={{background:"#0a0a14",borderBottom:"1px solid #2a2a45",padding:"5px 0",flexShrink:0}}><div className="ticker-wrap"><div className="ticker-inner">{items}{items}</div></div></div>);
+}
+
+/* ══════════════════════════════════════════════════
+   MAIN APP
+══════════════════════════════════════════════════ */
+
+
+function AlertPostModal({alert, onClose}){
+  const [copied,setCopied]=React.useState(false);
+  if(!alert)return null;
+  const up=alert.up;
+  const col=up?"#22c55e":"#ef4444";
+  const price="$"+Math.round(alert.price).toLocaleString();
+  const move=Math.abs(alert.move).toFixed(1);
+  const mmPost=up
+    ?`🚀 BTC ${price} ကို ဒီနေ့ ${move}% ကျော်တက်သွားပြီ!
+
+ဒါဟာ ကျပန်းမဟုတ်ဘူး —
+📊 Market sentiment ပြောင်းနေတယ်
+💰 Big money ဝင်နေတယ်
+⚡ Momentum ဆက်ရှိနေသေးတယ်
+
+မင်းလည်း BTC hold ထားသလား?
+
+#Bitcoin #BTC #CryptoInsiderMM`
+    :`🔴 BTC ${price} — ဒီနေ့ ${move}% ကျသွားပြီ!
+
+Panic မလုပ်နဲ့ —
+📉 Healthy correction ဖြစ်နိုင်တယ်
+🐋 Whale accumulation zone ကို check လုပ်
+💎 Diamond hands တွေအတွက် opportunity
+
+ဒီ dip မှာ မင်း ဘာလုပ်မလဲ?
+
+#Bitcoin #BTC #CryptoInsiderMM`;
+
+  const enPost=up
+    ?`🚀 BTC just pumped ${move}% to ${price}!
+
+This isn't random —
+📊 Sentiment shifting bullish
+💰 Big money flowing in
+⚡ Momentum building
+
+Are you holding BTC?
+
+#Bitcoin #BTC #Crypto`
+    :`🔴 BTC dropped ${move}% to ${price} today
+
+Don't panic —
+📉 Could be healthy correction
+🐋 Check whale accumulation zones
+💎 Opportunity for diamond hands
+
+What's your move on this dip?
+
+#Bitcoin #BTC #Crypto`;
+
+  const [lang,setLang]=React.useState("mm");
+  const post=lang==="mm"?mmPost:enPost;
+
+  const copy=()=>{navigator.clipboard.writeText(post).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),2000);});};
+
+  return(
+    <div className="fadeIn" onClick={onClose} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.88)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:2100,padding:16,backdropFilter:"blur(6px)"}}>
+      <div className="fadeUp" onClick={e=>e.stopPropagation()} style={{width:"100%",maxWidth:500,background:"#0d0d18",borderRadius:16,border:"1px solid "+col+"30",overflow:"hidden"}}>
+        {/* header */}
+        <div style={{padding:"14px 18px",borderBottom:"1px solid #ffffff0a",display:"flex",justifyContent:"space-between",alignItems:"center",background:col+"10"}}>
+          <div style={{fontWeight:700,color:col,fontSize:14}}>{up?"🚀 BTC Pump":"🔴 BTC Dump"} — Quick Post</div>
+          <button onClick={onClose} className="btn" style={{background:"#ffffff15",border:"none",color:"#fff",cursor:"pointer",borderRadius:"50%",width:28,height:28,fontSize:16,display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
+        </div>
+
+        <div style={{padding:16,display:"flex",flexDirection:"column",gap:12}}>
+          {/* lang toggle */}
+          <div style={{display:"flex",gap:8}}>
+            {[["mm","🇲🇲 မြန်မာ"],["en","🇬🇧 English"]].map(([l,lbl])=>(
+              <button key={l} onClick={()=>setLang(l)} className="btn" style={{flex:1,padding:"7px 0",borderRadius:8,border:"1px solid "+(lang===l?col:"#ffffff15"),background:lang===l?col+"20":"transparent",color:lang===l?col:"#ffffff60",fontWeight:700,fontSize:13,cursor:"pointer"}}>{lbl}</button>
+            ))}
+          </div>
+
+          {/* post preview */}
+          <div style={{background:"#080810",borderRadius:10,padding:14,fontSize:13,lineHeight:1.75,color:"#ffffffcc",whiteSpace:"pre-wrap",border:"1px solid #ffffff08",maxHeight:220,overflowY:"auto"}}>{post}</div>
+
+          {/* copy btn */}
+          <button onClick={copy} className="btn" style={{width:"100%",padding:12,borderRadius:10,border:"none",background:copied?"#22c55e":col,color:"#fff",fontWeight:700,fontSize:14,cursor:"pointer",transition:"background .3s"}}>
+            {copied?"✅ Copied!":"📋 Copy Post"}
+          </button>
+          <div style={{fontSize:10,color:"#ffffff25",textAlign:"center"}}>Facebook / Binance Square / Telegram တွင် paste လုပ်ပါ</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BtcAlertBanner({alert, onDismiss, onPost}){
+  const [visible,setVisible]=React.useState(false);
+  React.useEffect(()=>{if(alert){setVisible(true);}else{setVisible(false);}},[alert]);
+  if(!alert||!visible)return null;
+  const up=alert.up;
+  const col=up?"#22c55e":"#ef4444";
+  const bg=up?"linear-gradient(90deg,#022010,#011a0a,#022010)":"linear-gradient(90deg,#200202,#1a0101,#200202)";
+  const emoji=up?"🚀":"🔴";
+  const label=up?"PUMP":"DUMP";
+  const move=Math.abs(alert.move).toFixed(2);
+  const price="$"+Math.round(alert.price).toLocaleString();
+  const msg=up
+    ?"BTC အပေါ် ပြင်းပြင်းထန်ထန် ကျော်တက်နေတယ် — Post တင်ချိန်!"
+    :"BTC ဒေါင်လှန် ကျနေတယ် — CIMM follower တွေကို သတိပေးချိန်!";
+
+  return(
+    <div className="fadeIn btc-alert-banner" style={{
+      position:"fixed",top:0,left:0,right:0,zIndex:2000,
+      background:bg,
+      borderBottom:"2px solid "+col,
+      padding:"0 16px",
+      display:"flex",alignItems:"center",gap:10,
+      boxShadow:"0 4px 32px "+col+"50",
+      animation:"pulseAlert 2s infinite",
+      minHeight:52,
+    }}>
+      {/* pulse dot */}
+      <div style={{width:10,height:10,borderRadius:"50%",background:col,boxShadow:"0 0 0 0 "+col,animation:"ripple 1.2s infinite",flexShrink:0}}/>
+
+      {/* main text */}
+      <div style={{flex:1,display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+        <span style={{fontSize:18}}>{emoji}</span>
+        <span style={{fontWeight:900,color:col,fontSize:14,letterSpacing:1}}>{label} {move}%</span>
+        <span style={{color:"#ffffff60",fontSize:12}}>|</span>
+        <span style={{fontWeight:700,color:"#fff",fontSize:13}}>BTC {price}</span>
+        <span style={{color:"#ffffff60",fontSize:12}}>|</span>
+        <span className="alert-msg" style={{color:"#ffffffaa",fontSize:12}}>{msg}</span>
+      </div>
+
+      {/* action buttons */}
+      <div style={{display:"flex",gap:7,flexShrink:0}}>
+        <button onClick={onPost} className="btn" style={{
+          background:col,border:"none",borderRadius:8,
+          color:"#fff",fontWeight:700,fontSize:12,
+          padding:"6px 14px",cursor:"pointer",
+          whiteSpace:"nowrap",
+        }}>✍️ Post ရေး</button>
+        <button onClick={()=>{setVisible(false);onDismiss();}} className="btn" style={{
+          background:"#ffffff15",border:"1px solid #ffffff20",borderRadius:8,
+          color:"#ffffff60",fontSize:12,padding:"6px 10px",cursor:"pointer",
+        }}>✕</button>
+      </div>
+
+      <style>{`
+        @keyframes ripple{0%{box-shadow:0 0 0 0 ${col}80}70%{box-shadow:0 0 0 8px ${col}00}100%{box-shadow:0 0 0 0 ${col}00}}
+        @keyframes pulseAlert{0%,100%{opacity:1}50%{opacity:.92}}
+      `}</style>
+    </div>
+  );
+}
+
+
+/* ══════════════════════════════════════════════════
+   PRICE ALARM MODAL
+══════════════════════════════════════════════════ */
+function PriceAlarmModal({prices, alarm, onSet, onClose}){
+  const [coin,setCoin]=React.useState('bitcoin');
+  const [target,setTarget]=React.useState('');
+  const [dir,setDir]=React.useState('above');
+  const coins=[{id:'bitcoin',sym:'BTC'},{id:'ethereum',sym:'ETH'},{id:'solana',sym:'SOL'},{id:'binancecoin',sym:'BNB'}];
+  const cp=prices&&prices[coin]?prices[coin].usd:null;
+  return(
+    <div style={{position:'fixed',inset:0,background:'#000000cc',zIndex:9999,display:'flex',alignItems:'center',justifyContent:'center',padding:20}} onClick={onClose}>
+      <div style={{background:'#1a1a2e',borderRadius:16,padding:24,width:340,border:'1px solid #ef444430'}} onClick={e=>e.stopPropagation()}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:20}}>
+          <div style={{fontSize:16,fontWeight:800,color:'#fff'}}>🔔 Price Alarm</div>
+          <button onClick={onClose} style={{background:'none',border:'none',color:'#ffffff60',fontSize:20,cursor:'pointer'}}>×</button>
+        </div>
+        {alarm&&<div style={{background:'#f7931a18',border:'1px solid #f7931a40',borderRadius:10,padding:'10px 14px',marginBottom:16,fontSize:12,color:'#f7931a'}}>
+          ✅ Active: {alarm.sym} {alarm.dir==='above'?'≥':'≤'} ${alarm.target.toLocaleString()}
+          <button onClick={()=>onSet(null)} style={{marginLeft:10,background:'#ef444430',border:'none',borderRadius:5,color:'#ef4444',fontSize:11,cursor:'pointer',padding:'2px 8px'}}>Cancel</button>
+        </div>}
+        <div style={{marginBottom:14}}>
+          <div style={{fontSize:11,color:'#ffffff50',marginBottom:6,letterSpacing:1}}>COIN</div>
+          <div style={{display:'flex',gap:8}}>
+            {coins.map(c=><button key={c.id} onClick={()=>setCoin(c.id)} style={{flex:1,padding:'8px 0',borderRadius:8,border:'1px solid '+(coin===c.id?'#f7931a':'#ffffff15'),background:coin===c.id?'#f7931a18':'transparent',color:coin===c.id?'#f7931a':'#ffffff60',fontWeight:700,fontSize:12,cursor:'pointer'}}>{c.sym}</button>)}
+          </div>
+        </div>
+        {cp&&<div style={{fontSize:11,color:'#ffffff40',marginBottom:14}}>Current: <span style={{color:'#f7931a',fontWeight:700}}>${cp.toLocaleString()}</span></div>}
+        <div style={{marginBottom:14}}>
+          <div style={{fontSize:11,color:'#ffffff50',marginBottom:6,letterSpacing:1}}>ALERT WHEN PRICE IS</div>
+          <div style={{display:'flex',gap:8,marginBottom:10}}>
+            <button onClick={()=>setDir('above')} style={{flex:1,padding:'8px 0',borderRadius:8,border:'1px solid '+(dir==='above'?'#22c55e':'#ffffff15'),background:dir==='above'?'#22c55e18':'transparent',color:dir==='above'?'#22c55e':'#ffffff60',fontWeight:700,fontSize:12,cursor:'pointer'}}>▲ Above</button>
+            <button onClick={()=>setDir('below')} style={{flex:1,padding:'8px 0',borderRadius:8,border:'1px solid '+(dir==='below'?'#ef4444':'#ffffff15'),background:dir==='below'?'#ef444418':'transparent',color:dir==='below'?'#ef4444':'#ffffff60',fontWeight:700,fontSize:12,cursor:'pointer'}}>▼ Below</button>
+          </div>
+          <input type="number" placeholder="Target price (USD)" value={target} onChange={e=>setTarget(e.target.value)}
+            style={{width:'100%',padding:'10px 14px',background:'#ffffff08',border:'1px solid #ffffff15',borderRadius:8,color:'#fff',fontSize:14,outline:'none'}}/>
+        </div>
+        <button onClick={()=>{if(!target)return;const c=coins.find(x=>x.id===coin);onSet({coin,sym:c.sym,target:parseFloat(target),dir});onClose();}}
+          style={{width:'100%',padding:'12px',background:'linear-gradient(135deg,#f7931a,#c05c00)',border:'none',borderRadius:10,color:'#fff',fontWeight:800,fontSize:14,cursor:'pointer'}}>
+          🔔 Set Alarm
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════
+   ALARM TRIGGERED POPUP
+══════════════════════════════════════════════════ */
+function AlarmTriggeredPopup({alarm, onClose}){
+  return(
+    <div style={{position:'fixed',top:80,left:'50%',transform:'translateX(-50%)',zIndex:10000,background:'linear-gradient(135deg,#1a1a2e,#2d1f00)',border:'2px solid #f7931a',borderRadius:16,padding:'16px 24px',minWidth:300,boxShadow:'0 8px 40px rgba(247,147,26,0.4)'}} className="reminder-popup alarm-pulse">
+      <div style={{display:'flex',alignItems:'center',gap:12,marginBottom:8}}>
+        <span style={{fontSize:28}}>🔔</span>
+        <div>
+          <div style={{fontSize:14,fontWeight:800,color:'#f7931a'}}>Price Alarm!</div>
+          <div style={{fontSize:12,color:'#ffffff80'}}>{alarm.sym} reached ${alarm.current?.toLocaleString()}</div>
+        </div>
+        <button onClick={onClose} style={{marginLeft:'auto',background:'none',border:'none',color:'#ffffff60',fontSize:18,cursor:'pointer'}}>×</button>
+      </div>
+      <div style={{fontSize:11,color:'#ffffff50'}}>Target: {alarm.dir==='above'?'≥':'≤'} ${alarm.target?.toLocaleString()}</div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════
+   EVENT REMINDER POPUP
+══════════════════════════════════════════════════ */
+function ReminderPopup({reminder, onClose}){
+  const TC2={CPI:'#ff6b35',FOMC:'#a78bfa',NFP:'#38bdf8',PPI:'#fbbf24',PCE:'#34d399',GDP:'#f472b6',HALVING:'#fde68a',UNLOCK:'#e879f9'};
+  const c=TC2[reminder.ev.type]||'#60a5fa';
+  return(
+    <div style={{position:'fixed',top:20,left:'50%',transform:'translateX(-50%)',zIndex:10000,background:'#1a1a2e',border:'2px solid '+c,borderRadius:16,padding:'16px 24px',minWidth:320,maxWidth:400,boxShadow:'0 8px 40px '+c+'40'}} className="reminder-popup">
+      <div style={{display:'flex',alignItems:'center',gap:12}}>
+        <div style={{width:44,height:44,borderRadius:12,background:c+'20',border:'1px solid '+c+'40',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,flexShrink:0}}>⏰</div>
+        <div style={{flex:1}}>
+          <div style={{fontSize:13,fontWeight:800,color:'#fff',marginBottom:2}}>{reminder.ev.title} — {reminder.minsLeft} min left!</div>
+          <div style={{fontSize:11,color:'#ffffff60'}}>🇦🇪 Dubai: {reminder.ev.dubai} &nbsp;|&nbsp; {reminder.ev.desc}</div>
+        </div>
+        <button onClick={onClose} style={{background:'none',border:'none',color:'#ffffff40',fontSize:20,cursor:'pointer',flexShrink:0}}>×</button>
+      </div>
+      <div style={{marginTop:10,height:4,borderRadius:2,background:'#ffffff10'}}>
+        <div style={{height:'100%',borderRadius:2,background:c,width:((65-reminder.minsLeft)/65*100)+'%'}}/>
+      </div>
+      <div style={{fontSize:10,color:'#ffffff30',marginTop:4,textTransform:'uppercase',letterSpacing:1}}>Event Reminder</div>
+    </div>
+  );
+}
+
+function App(){
+  const today=new Date();
+  const [events]=useState(BASE_EVENTS);
+  const [view,setView]=useState("month");
+  const [cur,setCur]=useState(new Date(today));
+  const [mm,setMm]=useState(today.getMonth());
+  const [my,setMy]=useState(today.getFullYear());
+  const [selEv,setSelEv]=useState(null);
+  const [selCoin,setSelCoin]=useState(null);
+  const [postEv,setPostEv]=useState(null);
+  const [cpiInfEv,setCpiInfEv]=useState(null);
+  const [macroInfEv,setMacroInfEv]=useState(null);
+  const [alertPostModal,setAlertPostModal]=useState(null);
+  const [prices,setPrices]=useState({});
+  const [btcHist,setBtcHist]=useState({});
+  const [showBtc,setShowBtc]=useState(true);
+  const [sideOpen,setSideOpen]=useState(false);
+  const [loading,setLoading]=useState(false);
+  const [upd,setUpd]=useState(null);
+  const [fng,setFng]=useState(null);
+  const [btcDom,setBtcDom]=useState(null);
+  const [contentNotes,setContentNotes]=useState(()=>{
+    try{const saved=localStorage.getItem("cimm_content_notes");return saved?JSON.parse(saved):[];}catch(e){return[];}
+  });
+  const [showContent,setShowContent]=useState(false);
+  // Auto-save content notes to localStorage
+  React.useEffect(()=>{
+    try{localStorage.setItem("cimm_content_notes",JSON.stringify(contentNotes));}catch(e){}
+  },[contentNotes]);
+  const [btcAlert,setBtcAlert]=useState(null);
+  const [alertDismissed,setAlertDismissed]=useState(false);
+  const [btcPrevHour,setBtcPrevHour]=useState(null);
+  // ── THEME ──
+  const [darkMode,setDarkMode]=useState(true);
+  useEffect(()=>{
+    document.body.classList.toggle('light-mode',!darkMode);
+  },[darkMode]);
+  // ── PRICE ALARM ──
+  const [priceAlarm,setPriceAlarm]=useState(null); // {coin,target,dir:'above'|'below'}
+  const [showAlarmModal,setShowAlarmModal]=useState(false);
+  const [alarmTriggered,setAlarmTriggered]=useState(null);
+  // ── EVENT REMINDER ──
+  const [reminder,setReminder]=useState(null); // {ev, minsLeft}
+  // ── PDF EXPORT ──
+  const [pdfExporting,setPdfExporting]=useState(false);
+
+  const Y=cur.getFullYear(),M=cur.getMonth(),D=cur.getDate();
+
+  const fetchPrices=useCallback(async()=>{
+    setLoading(true);
+    try{
+      const ids=COINS.map(c=>c.id).join(",");
+      const r=await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true&include_24hr_vol=true&include_market_cap=true`);
+      const d=await r.json();setPrices(d);setUpd(new Date());
+      // BTC Alert — trigger on big 24h moves
+      if(d.bitcoin){
+        const chg=d.bitcoin.usd_24h_change||0;
+        const price=d.bitcoin.usd;
+        if(Math.abs(chg)>=4){
+          const up=chg>0;
+          setBtcAlert(prev=>prev?prev:{price,move:chg,up,time:new Date(),is24h:true});
+        }
+        setBtcPrevHour(price);
+      }
+      const r2=await fetch("https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=30&interval=daily");
+      const d2=await r2.json();
+      if(d2.prices){const m={};d2.prices.forEach(([ts,price],i)=>{const dt=new Date(ts);const k=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;const prev=i>0?d2.prices[i-1][1]:price;m[k]={price:Math.round(price),chg:((price-prev)/prev)*100};});setBtcHist(m);}
+      // Fear & Greed Index
+      try{
+        const fg=await fetch("https://api.alternative.me/fng/?limit=1");
+        const fgd=await fg.json();
+        if(fgd.data&&fgd.data[0])setFng({val:parseInt(fgd.data[0].value),label:fgd.data[0].value_classification});
+      }catch(e2){}
+      // BTC Dominance for Altcoin Season Index
+      try{
+        const dg=await fetch("https://api.coingecko.com/api/v3/global");
+        const dgd=await dg.json();
+        if(dgd.data&&dgd.data.market_cap_percentage)setBtcDom(dgd.data.market_cap_percentage.btc);
+      }catch(e3){}
+    }catch(e){}setLoading(false);
+  },[]);
+
+  useEffect(()=>{fetchPrices();const iv=setInterval(fetchPrices,60000);return()=>clearInterval(iv);},[]);
+
+  // ── PRICE ALARM CHECK ──
+  useEffect(()=>{
+    if(!priceAlarm||!prices||!prices[priceAlarm.coin])return;
+    const cp=prices[priceAlarm.coin].usd;
+    if(priceAlarm.dir==='above'&&cp>=priceAlarm.target) setAlarmTriggered({...priceAlarm,current:cp});
+    if(priceAlarm.dir==='below'&&cp<=priceAlarm.target) setAlarmTriggered({...priceAlarm,current:cp});
+  },[prices,priceAlarm]);
+
+  // ── EVENT REMINDER (check every 30s) ──
+  useEffect(()=>{
+    const check=()=>{
+      const now=new Date();
+      const upcoming2=BASE_EVENTS.filter(ev=>{
+        if(!ev.dubai||ev.dubai==='All Day'||ev.dubai==='~April')return false;
+        const [h,m]=ev.dubai.replace(' PM','').replace(' AM','').split(':').map(Number);
+        const isPM=ev.dubai.includes('PM')&&h!==12;
+        const evD=new Date(ev.date);
+        evD.setHours(isPM?h+4:h,m||0,0,0); // approximate Dubai time offset
+        const diff=(evD-now)/60000;
+        return diff>0&&diff<=65;
+      });
+      if(upcoming2.length>0&&(!reminder||reminder.ev.id!==upcoming2[0].id)){
+        const ev2=upcoming2[0];
+        const evD2=new Date(ev2.date);
+        const [h2,m2]=ev2.dubai.replace(' PM','').replace(' AM','').split(':').map(Number);
+        const isPM2=ev2.dubai.includes('PM')&&h2!==12;
+        evD2.setHours(isPM2?h2+4:h2,m2||0,0,0);
+        const mins=Math.round((evD2-now)/60000);
+        setReminder({ev:ev2,minsLeft:mins});
+      }
+    };
+    check();
+    const iv=setInterval(check,30000);
+    return()=>clearInterval(iv);
+  },[]);
+
+  const isToday=(y,m,d)=>y===today.getFullYear()&&m===today.getMonth()&&d===today.getDate();
+  const isSel=(y,m,d)=>y===Y&&m===M&&d===D;
+  const dim=(m,y)=>new Date(y,m+1,0).getDate();
+  const fdo=(m,y)=>new Date(y,m,1).getDay();
+  const getEvs=(y,m,d)=>{const k=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;return events.filter(e=>e.date===k);};
+  const getWk=()=>{const d=new Date(cur);d.setDate(d.getDate()-d.getDay());return Array.from({length:7},(_,i)=>{const n=new Date(d);n.setDate(d.getDate()+i);return n;});};
+  const nav=dir=>{const d=new Date(cur);if(view==="day")d.setDate(d.getDate()+dir);else if(view==="week")d.setDate(d.getDate()+dir*7);else if(view==="month")d.setMonth(d.getMonth()+dir);else d.setFullYear(d.getFullYear()+dir);setCur(d);setMm(d.getMonth());setMy(d.getFullYear());};
+  const selDay=(y,m,d)=>{setCur(new Date(y,m,d));setMm(m);setMy(y);if(view==="month"||view==="year")setView("day");setSideOpen(false);};
+  const titleStr=()=>{if(view==="day")return`${D} ${ML[M]} ${Y}`;if(view==="week"){const w=getWk();return`${MS[w[0].getMonth()]} ${w[0].getDate()} – ${MS[w[6].getMonth()]} ${w[6].getDate()}`;}if(view==="month")return`${ML[M]} ${Y}`;return`${Y}`;};
+  const upcoming=events.filter(e=>!e.done&&new Date(e.date)>=today).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,6);
+  const btcLive=prices.bitcoin?{price:prices.bitcoin.usd,chg:prices.bitcoin.usd_24h_change}:null;
+
+  const BtcTag=({y,m,d})=>{
+    if(!showBtc)return null;
+    const k=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const h=btcHist[k],live=isToday(y,m,d)&&btcLive?btcLive:h?{price:h.price,chg:h.chg}:null;
+    if(!live)return null;const up=live.chg>=0;
+    return<div style={{fontSize:11,fontWeight:700,color:up?"#34d399":"#f87171",marginBottom:3,padding:"2px 6px",background:up?"#34d39915":"#f8717115",borderRadius:4,display:"inline-flex",alignItems:"center",gap:2}}>
+      <span style={{color:"#f7931a"}}>₿</span><span style={{color:"#ffffffaa"}}>${Math.round(live.price).toLocaleString()}</span><span>{up?"▲":"▼"}{Math.abs(live.chg).toFixed(1)}%</span>
+    </div>;
+  };
+
+  const Sidebar=()=>(
+    <div className="sidebar" style={{width:215,borderRight:`1px solid ${darkMode?"#2a2a45":"#e2e8f0"}`,padding:"12px 10px",display:"flex",flexDirection:"column",gap:14,overflowY:"auto",flexShrink:0,background:"#12121f",height:"100%"}}>
+      <div>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:7}}>
+          <button className="btn" onClick={()=>mm===0?(setMm(11),setMy(y=>y-1)):setMm(m=>m-1)} style={{background:"none",border:"none",color:"#ffffff45",cursor:"pointer",fontSize:16,padding:"2px 8px"}}>‹</button>
+          <span style={{fontSize:11,fontWeight:700,color:"#ffffffcc"}}>{MS[mm]} {my}</span>
+          <button className="btn" onClick={()=>mm===11?(setMm(0),setMy(y=>y+1)):setMm(m=>m+1)} style={{background:"none",border:"none",color:"#ffffff45",cursor:"pointer",fontSize:16,padding:"2px 8px"}}>›</button>
+        </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",marginBottom:2}}>{DS.map((d,i)=><div key={i} style={{textAlign:"center",fontSize:9,fontWeight:600,color:"#ffffff30"}}>{d}</div>)}</div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:1}}>
+          {Array.from({length:fdo(mm,my)}).map((_,i)=><div key={`x${i}`}/>)}
+          {Array.from({length:dim(mm,my)}).map((_,i)=>{const d=i+1,tod=isToday(my,mm,d),s2=isSel(my,mm,d),evs=getEvs(my,mm,d);return<div key={d} className="mcday" onClick={()=>selDay(my,mm,d)} style={{textAlign:"center",padding:"3px 0",borderRadius:"50%",cursor:"pointer",background:tod?"#ef4444":s2&&!tod?"#ffffff22":"transparent",color:tod?"#fff":s2?"#fff":"#ffffffbb",fontSize:11,fontWeight:tod||s2?700:400,position:"relative"}}>{d}{evs.length>0&&!tod&&<div style={{position:"absolute",bottom:1,left:"50%",transform:"translateX(-50%)",width:3,height:3,borderRadius:"50%",background:TC[evs[0].type]}}/>}</div>;})}
+        </div>
+      </div>
+      <div>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
+          <span style={{fontSize:10,fontWeight:700,color:"#ffffff35",textTransform:"uppercase",letterSpacing:1}}>Live Prices</span>
+          {upd&&<span style={{fontSize:9,color:"#ffffff20"}}>{loading?<span className="spin">⟳</span>:"✓"} {upd.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"})}</span>}
+        </div>
+        {COINS.map(coin=>{const p=prices[coin.id];const chg=p?.usd_24h_change,up=(chg||0)>=0;return<div key={coin.id} onClick={()=>setSelCoin(coin)} className="row" style={{display:"flex",alignItems:"center",gap:7,padding:"5px 6px",borderRadius:8,marginBottom:2,cursor:"pointer",transition:"background .12s"}}><div style={{width:26,height:26,borderRadius:"50%",background:coin.color+"20",border:`1px solid ${coin.color}40`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,color:coin.color,fontWeight:800,flexShrink:0}}>{coin.icon}</div><div style={{flex:1,minWidth:0}}><div style={{fontSize:11,fontWeight:700,color:"#fff"}}>{coin.sym}</div><div style={{fontSize:10,color:"#ffffff45"}}>{p?fp(p.usd):"—"}</div></div>{p&&<div style={{fontSize:10,fontWeight:700,color:up?"#34d399":"#f87171",flexShrink:0}}>{up?"▲":""}{Math.abs(chg||0).toFixed(2)}%</div>}</div>;})}
+
+      </div>
+      {/* ── ALTCOIN SEASON INDEX ── */}
+      {(()=>{
+        const dom=btcDom!=null?Math.round(btcDom*10)/10:56.9;
+        const isBtc=dom>=55, isAlt=dom<45;
+        const label=isBtc?"BTC Season":isAlt?"Altcoin Season":"Neutral Zone";
+        const col=isBtc?"#f7931a":isAlt?"#a78bfa":"#fbbf24";
+        const icon=isBtc?"₿":isAlt?"◎":"⚖";
+        const tip=isBtc?"BTC content ဦးစားပေး":isAlt?"Altcoin rotate လုပ်ကြမည်":"Balance ထားကြမည်";
+        const pct=Math.min(100,Math.max(0,dom));
+        return<div style={{background:col+"10",borderRadius:10,padding:"10px 12px",border:"1px solid "+col+"30"}}>
+          <div style={{fontSize:9,fontWeight:700,color:"#ffffff35",letterSpacing:2,marginBottom:8,textTransform:"uppercase"}}>Altcoin Season Index</div>
+          <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:8}}>
+            <div style={{width:38,height:38,borderRadius:"50%",background:col+"22",border:"2px solid "+col+"60",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,color:col,fontWeight:900,flexShrink:0}}>{icon}</div>
+            <div>
+              <div style={{fontSize:14,fontWeight:800,color:col,lineHeight:1.2}}>{label}</div>
+              <div style={{fontSize:10,color:"#ffffff40",marginTop:2}}>BTC Dom: {dom.toFixed(1)}%</div>
+            </div>
+          </div>
+          <div style={{height:6,borderRadius:3,background:"#ffffff0a",overflow:"hidden",marginBottom:4}}>
+            <div style={{height:"100%",borderRadius:3,background:"linear-gradient(90deg,#a78bfa,"+col+")",width:pct+"%",transition:"width .5s"}}/>
+          </div>
+          <div style={{display:"flex",justifyContent:"space-between",fontSize:8,color:"#ffffff30",marginBottom:6}}>
+            <span>ALT</span><span>BTC</span>
+          </div>
+          <div style={{fontSize:9,color:"#f7e27b"}}>💡 {tip}</div>
+        </div>;
+      })()}
+      {/* ── FEAR & GREED ── */}
+      {(()=>{
+        const v=fng?fng.val:15;
+        const zones=[{max:25,label:"Extreme Fear",c:"#ef4444"},{max:45,label:"Fear",c:"#f97316"},{max:55,label:"Neutral",c:"#fbbf24"},{max:75,label:"Greed",c:"#86efac"},{max:100,label:"Extreme Greed",c:"#22c55e"}];
+        const zone=zones.find(z=>v<=z.max)||zones[zones.length-1];
+        const barPct=v;
+        const tip=v<25?"ကျွန်တော်တို့ BTC ဝယ်ကြမည်":v<45?"ဈေးကျတော့မည် — ဆင်ဆင်ခြင်ခြင်":v<55?"Market ကြည့်နေပါ":v<75?"Profit တချို့ယူကြမည်":"အရောင်းဒဏ်ကြုံမည်";
+        return<div style={{background:zone.c+"10",borderRadius:10,padding:"10px 12px",border:"1px solid "+zone.c+"30"}}>
+          <div style={{fontSize:9,fontWeight:700,color:"#ffffff35",letterSpacing:2,marginBottom:8,textTransform:"uppercase"}}>Fear &amp; Greed Index</div>
+          <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:8}}>
+            <div style={{fontSize:38,fontWeight:900,color:zone.c,lineHeight:1,minWidth:46}}>{v}</div>
+            <div>
+              <div style={{fontSize:14,fontWeight:800,color:zone.c,lineHeight:1.2}}>{zone.label}</div>
+              <div style={{fontSize:10,color:"#ffffff40",marginTop:2}}>Market sentiment</div>
+            </div>
+          </div>
+          <div style={{height:6,borderRadius:3,background:"linear-gradient(90deg,#ef4444,#f97316,#fbbf24,#86efac,#22c55e)",position:"relative",marginBottom:4}}>
+            <div style={{position:"absolute",top:"50%",transform:"translateX(-50%) translateY(-50%)",left:barPct+"%",width:10,height:10,borderRadius:"50%",background:"#fff",boxShadow:"0 0 4px #000a"}}/>
+          </div>
+          <div style={{display:"flex",justifyContent:"space-between",fontSize:8,color:"#ffffff30",marginBottom:6}}>
+            <span>Fear</span><span>Greed</span>
+          </div>
+          <div style={{fontSize:9,color:"#f7e27b"}}>💡 {tip}</div>
+        </div>;
+      })()}
+
+      <div>
+                <div style={{fontSize:10,fontWeight:700,color:"#ffffff35",textTransform:"uppercase",letterSpacing:1,marginBottom:7}}>Upcoming</div>
+        {upcoming.map((ev,i)=>{const d=new Date(ev.date),dl=Math.ceil((d-today)/86400000);return(<div key={i} onClick={()=>setSelEv(ev)} className="row" style={{display:"flex",alignItems:"flex-start",gap:6,padding:"5px 6px",borderRadius:7,cursor:"pointer",marginBottom:2,transition:"background .12s"}}><div style={{width:3,height:32,borderRadius:2,background:TC[ev.type],flexShrink:0,marginTop:2}}/><div style={{flex:1,minWidth:0}}><div style={{fontSize:10,fontWeight:600,color:"#fff",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{ev.title}</div><div style={{fontSize:9,color:"#ffffff45"}}>{MS[d.getMonth()]} {d.getDate()} · 🇦🇪 {ev.dubai}</div></div><div style={{fontSize:9,fontWeight:700,color:dl<=1?"#ff6b35":"#ffffff28"}}>{dl===0?"TODAY":"+"+dl+"d"}</div></div>);})}
+      </div>
+
+      <div>
+                <div style={{fontSize:10,fontWeight:700,color:"#ffffff35",textTransform:"uppercase",letterSpacing:1,marginBottom:5}}>Events</div>
+        {Object.entries(TC).map(([t,c])=>(<div key={t} style={{display:"flex",alignItems:"center",gap:6,padding:"2px 5px",marginBottom:1}}><div style={{width:8,height:8,borderRadius:2,background:c,flexShrink:0}}/><span style={{fontSize:10,color:"#ffffffaa"}}>{IC[t]} {t}</span></div>))}
+      </div>
+    </div>
+  );
+
+  /* ══ WEEKLY CONTENT PLANNER ══ */
+  const WeekPlanView=()=>{
+    const [planNotes,setPlanNotes]=useState(()=>{
+      try{
+        const raw=JSON.parse(localStorage.getItem("cimm_week_plan_v2")||"{}");
+        const m={};
+        Object.entries(raw).forEach(([k,v])=>{
+          if(Array.isArray(v))m[k]=v;
+          else if(v&&v.topic)m[k]=[{id:Date.now(),topic:v.topic,status:v.status||"",published:false}];
+        });
+        return m;
+      }catch(e){return{};}
+    });
+    // Modal state
+    const [modal,setModal]=useState(null); // {key, id, plt, dayLabel, isNew}
+    const [editVal,setEditVal]=useState("");
+    const [editStatus,setEditStatus]=useState("");
+
+    useEffect(()=>{localStorage.setItem("cimm_week_plan_v2",JSON.stringify(planNotes));},[planNotes]);
+
+    const weekDays=Array.from({length:7},(_,i)=>{
+      const d=new Date(cur); const day=d.getDay();
+      d.setDate(d.getDate()+(i-(day===0?6:day-1)));
+      return d;
+    });
+
+    const DAY_LABELS=["MON","TUE","WED","THU","FRI","SAT","SUN"];
+    const PLATFORMS=["Facebook","Binance Sq.","Telegram","Instagram"];
+    const PLT_COL={"Facebook":"#1877f2","Binance Sq.":"#f0b90b","Telegram":"#229ed9","Instagram":"#e1306c"};
+    const STATUS_OPT=["","✅ Done","🔄 Draft","📋 Planned","⏳ Later"];
+    const STATUS_COL={"✅ Done":"#34d399","🔄 Draft":"#fbbf24","📋 Planned":"#60a5fa","⏳ Later":"#ffffff","":"#ffffff15"};
+
+    const cellKey=(d,plt)=>`${d.toISOString().slice(0,10)}::${plt}`;
+    const getPosts=(d,plt)=>planNotes[cellKey(d,plt)]||[];
+
+    const openNew=(d,plt)=>{
+      const k=cellKey(d,plt);
+      const np={id:Date.now(),topic:"",status:"",published:false};
+      setPlanNotes(prev=>({...prev,[k]:[...(prev[k]||[]),np]}));
+      setEditVal(""); setEditStatus("");
+      setModal({key:k,id:np.id,plt,dayLabel:d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}),isNew:true});
+    };
+    const openEdit=(k,p,plt,d)=>{
+      setEditVal(p.topic); setEditStatus(p.status||"");
+      setModal({key:k,id:p.id,plt,dayLabel:d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}),isNew:false});
+    };
+    const saveModal=()=>{
+      const {key:k,id}=modal;
+      if(!editVal.trim()){deletePost(k,id);setModal(null);return;}
+      setPlanNotes(prev=>({...prev,[k]:(prev[k]||[]).map(p=>p.id===id?{...p,topic:editVal,status:editStatus}:p)}));
+      setModal(null);
+    };
+    const deletePost=(k,id)=>{
+      setPlanNotes(prev=>{
+        const arr=(prev[k]||[]).filter(p=>p.id!==id);
+        if(!arr.length){const n={...prev};delete n[k];return n;}
+        return{...prev,[k]:arr};
+      });
+    };
+    const togglePublished=(k,id)=>{
+      setPlanNotes(prev=>({...prev,[k]:(prev[k]||[]).map(p=>p.id===id?{...p,published:!p.published}:p)}));
+    };
+    const todayEvs=(d)=>events.filter(e=>e.date===d.toISOString().slice(0,10));
+    const totalPosts=weekDays.reduce((a,d)=>a+PLATFORMS.reduce((b,plt)=>b+getPosts(d,plt).length,0),0);
+    const donePosts=Object.values(planNotes).flat().filter(p=>p.published).length;
+
+    // Current post being edited
+    const curPost=modal&&(planNotes[modal.key]||[]).find(p=>p.id===modal.id);
+
+    return(
+      <div style={{padding:"12px 10px",height:"100%",overflowY:"auto",background:darkMode?"#0d0d1f":"#ffffff",position:"relative"}}>
+
+        {/* ── EDIT MODAL ── */}
+        {modal&&(
+          <div onClick={()=>{if(modal.isNew&&!editVal.trim())deletePost(modal.key,modal.id);setModal(null);}}
+            style={{position:"fixed",inset:0,background:"#000000bb",zIndex:9999,
+              display:"flex",alignItems:"center",justifyContent:"center",backdropFilter:"blur(4px)"}}>
+            <div onClick={e=>e.stopPropagation()}
+              style={{background:"#16163a",borderRadius:16,padding:"24px 28px",width:520,maxWidth:"92vw",
+                border:"1px solid #ffffff20",boxShadow:"0 24px 80px #000000cc",
+                display:"flex",flexDirection:"column",gap:16}}>
+
+              {/* Modal header */}
+              <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+                <div>
+                  <div style={{fontSize:11,color:PLT_COL[modal.plt],fontWeight:700,letterSpacing:.5,marginBottom:3}}>
+                    {modal.plt} · {modal.dayLabel}
+                  </div>
+                  <div style={{fontSize:18,fontWeight:800,color:"#fff"}}>
+                    {modal.isNew?"✏️ New Post":"✏️ Edit Post"}
+                  </div>
+                </div>
+                <button onClick={()=>{if(modal.isNew&&!editVal.trim())deletePost(modal.key,modal.id);setModal(null);}}
+                  style={{background:"#ffffff10",border:"1px solid #ffffff20",borderRadius:8,
+                    color:"#ffffff60",fontSize:16,width:36,height:36,cursor:"pointer",
+                    display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
+              </div>
+
+              {/* Textarea */}
+              <div>
+                <div style={{fontSize:12,color:"#ffffff50",marginBottom:6,fontWeight:600}}>Post Topic / Idea</div>
+                <textarea autoFocus value={editVal} onChange={e=>setEditVal(e.target.value)}
+                  placeholder="ဘာ post တင်မလဲ ရေးပါ..."
+                  style={{width:"100%",background:"#0f0f28",border:"1px solid #ffffff20",borderRadius:10,
+                    color:"#fff",fontSize:15,padding:"14px 16px",resize:"vertical",minHeight:140,
+                    fontFamily:"inherit",outline:"none",lineHeight:1.6,boxSizing:"border-box",
+                    transition:"border .15s"}}
+                  onFocus={e=>e.target.style.borderColor="#ffffff40"}
+                  onBlur={e=>e.target.style.borderColor="#ffffff20"}
+                />
+              </div>
+
+              {/* Status */}
+              <div>
+                <div style={{fontSize:12,color:"#ffffff50",marginBottom:6,fontWeight:600}}>Status</div>
+                <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+                  {STATUS_OPT.filter(s=>s).map(s=>{
+                    const c=STATUS_COL[s];
+                    const sel=editStatus===s;
+                    return(
+                      <button key={s} onClick={()=>setEditStatus(sel?"":s)}
+                        style={{fontSize:13,padding:"7px 16px",borderRadius:20,cursor:"pointer",fontWeight:600,
+                          background:sel?c+"30":"#ffffff08",
+                          border:"1.5px solid "+(sel?c:c+"40"),
+                          color:sel?c:c+"90",transition:"all .15s"}}>
+                        {s}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Published toggle */}
+              {curPost&&(
+                <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",
+                  background:"#0f0f28",borderRadius:10,padding:"12px 16px",border:"1px solid #ffffff12"}}>
+                  <div>
+                    <div style={{fontSize:13,color:"#ffffff80",fontWeight:600}}>Post Status</div>
+                    <div style={{fontSize:11,color:"#ffffff35",marginTop:1}}>တင်ပြီးလား?</div>
+                  </div>
+                  <button onClick={()=>togglePublished(modal.key,modal.id)}
+                    style={{padding:"8px 20px",borderRadius:20,cursor:"pointer",fontWeight:700,fontSize:13,
+                      background:curPost.published?"#34d39922":"#f8717118",
+                      border:"1.5px solid "+(curPost.published?"#34d39950":"#f8717140"),
+                      color:curPost.published?"#34d399":"#f87171",transition:"all .2s"}}>
+                    {curPost.published?"✅ Posted — Undo":"🔴 Not Yet — Mark Posted"}
+                  </button>
+                </div>
+              )}
+
+              {/* Action buttons */}
+              <div style={{display:"flex",gap:10,marginTop:4}}>
+                <button onClick={saveModal}
+                  style={{flex:1,fontSize:15,padding:"12px",background:"linear-gradient(135deg,#6366f1,#818cf8)",
+                    border:"none",borderRadius:10,color:"#fff",cursor:"pointer",fontWeight:700,
+                    boxShadow:"0 4px 20px #6366f130"}}>
+                  ✓ Save Post
+                </button>
+                {!modal.isNew&&<button onClick={()=>{deletePost(modal.key,modal.id);setModal(null);}}
+                  style={{fontSize:15,padding:"12px 18px",background:"#ef444418",
+                    border:"1px solid #ef444435",borderRadius:10,color:"#ef4444",cursor:"pointer",fontWeight:700}}>
+                  🗑
+                </button>}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Header */}
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}}>
+          <div style={{display:"flex",alignItems:"center",gap:12}}>
+            <div>
+              <div style={{fontSize:15,fontWeight:800,color:"#fff"}}>📋 Weekly Content Planner</div>
+              <div style={{fontSize:11,color:"#ffffff40",marginTop:2}}>
+                {weekDays[0].toLocaleDateString("en-US",{month:"short",day:"numeric"})} – {weekDays[6].toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
+              </div>
+            </div>
+            {totalPosts>0&&<div style={{display:"flex",gap:6}}>
+              <div style={{background:"#60a5fa18",border:"1px solid #60a5fa30",borderRadius:8,padding:"3px 10px",textAlign:"center"}}>
+                <div style={{fontSize:14,fontWeight:800,color:"#60a5fa"}}>{totalPosts}</div>
+                <div style={{fontSize:8,color:"#ffffff30",letterSpacing:1}}>TOTAL</div>
+              </div>
+              <div style={{background:"#34d39918",border:"1px solid #34d39930",borderRadius:8,padding:"3px 10px",textAlign:"center"}}>
+                <div style={{fontSize:14,fontWeight:800,color:"#34d399"}}>{donePosts}</div>
+                <div style={{fontSize:8,color:"#ffffff30",letterSpacing:1}}>POSTED</div>
+              </div>
+            </div>}
+            <button onClick={()=>{
+              setPdfExporting(true);
+              const el=document.getElementById('weekPlanGrid');
+              if(!el){setPdfExporting(false);return;}
+              html2canvas(el,{scale:2,useCORS:true,backgroundColor:'#0d0d1f'}).then(canvas=>{
+                const {jsPDF}=window.jspdf;
+                const pdf=new jsPDF({orientation:'landscape',unit:'px',format:[canvas.width/2,canvas.height/2]});
+                pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,canvas.width/2,canvas.height/2);
+                pdf.save('CIMM_WeeklyPlan.pdf');
+                setPdfExporting(false);
+              }).catch(()=>setPdfExporting(false));
+            }} style={{padding:'7px 14px',background:'linear-gradient(135deg,#6366f1,#4338ca)',border:'none',borderRadius:8,color:'#fff',fontWeight:700,fontSize:12,cursor:'pointer',display:'flex',alignItems:'center',gap:6,flexShrink:0,whiteSpace:'nowrap'}}>
+              {pdfExporting?'⏳ Exporting...':'📤 Export PDF'}
+            </button>
+          </div>
+        </div>
+
+        {/* Day header row */}
+        <div id="weekPlanGrid"><div style={{display:"grid",gridTemplateColumns:"80px repeat(7,1fr)",gap:4,marginBottom:2,minWidth:700}}>
+          <div/>
+          {weekDays.map((d,i)=>{
+            const isT=isToday(d.getFullYear(),d.getMonth(),d.getDate());
+            const evs=todayEvs(d);
+            const cnt=PLATFORMS.reduce((a,plt)=>a+getPosts(d,plt).length,0);
+            return(
+              <div key={i} style={{textAlign:"center",padding:"8px 4px 6px",borderRadius:8,
+                background:isT?"#f7931a1a":"#1a1a30",
+                border:"1px solid "+(isT?"#f7931a50":"#ffffff12")}}>
+                <div style={{fontSize:10,fontWeight:700,color:isT?"#f7931a":"#ffffff55",letterSpacing:1.5}}>{DAY_LABELS[i]}</div>
+                <div style={{fontSize:20,fontWeight:900,color:isT?"#f7931a":"#fff",lineHeight:1.2}}>{d.getDate()}</div>
+                {cnt>0&&<div style={{fontSize:10,color:isT?"#f7931a90":"#ffffff40",marginTop:1,fontWeight:600}}>{cnt} post{cnt>1?"s":""}</div>}
+                {evs.map((ev,j)=>(
+                  <div key={j} onClick={()=>setSelEv(ev)}
+                    style={{marginTop:3,fontSize:9,background:TC[ev.type]+"2a",color:TC[ev.type],
+                      borderRadius:4,padding:"2px 5px",cursor:"pointer",overflow:"hidden",
+                      textOverflow:"ellipsis",whiteSpace:"nowrap",border:"1px solid "+TC[ev.type]+"25",fontWeight:600}}>
+                    {IC[ev.type]} {ev.title.slice(0,10)}
+                  </div>
+                ))}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Platform rows */}
+        {PLATFORMS.map((plt)=>(
+          <div key={plt}>
+            <div style={{height:"1px",background:"linear-gradient(90deg,transparent,#ffffff30 20%,#ffffff50 50%,#ffffff30 80%,transparent)",margin:"6px 0"}}/>
+            <div style={{display:"grid",gridTemplateColumns:"80px repeat(7,1fr)",gap:4,minWidth:700}}>
+              <div style={{display:"flex",flexDirection:"column",justifyContent:"center",
+                padding:"10px 8px",background:"#13132a",borderRadius:8,
+                border:"1px solid #ffffff15",minHeight:110}}>
+                <div style={{width:4,height:20,borderRadius:2,background:PLT_COL[plt],marginBottom:8}}/>
+                <div style={{fontSize:13,fontWeight:800,color:PLT_COL[plt],lineHeight:1.3}}>{plt}</div>
+              </div>
+
+              {weekDays.map((d,di)=>{
+                const k=cellKey(d,plt);
+                const posts=getPosts(d,plt);
+                const isT=isToday(d.getFullYear(),d.getMonth(),d.getDate());
+                return(
+                  <div key={di} style={{background:"#13132a",borderRadius:8,
+                    border:"1px solid "+(isT?"#f7931a22":"#ffffff12"),
+                    padding:5,minHeight:110,display:"flex",flexDirection:"column",gap:3}}>
+
+                    {posts.map(p=>{
+                      const sc=STATUS_COL[p.status]||"#ffffff30";
+                      return(
+                        <div key={p.id} onClick={()=>openEdit(k,p,plt,d)}
+                          style={{background:p.published?"#0f2a1a":"#1a1a3a",borderRadius:6,padding:"6px 8px",
+                            border:"1px solid "+(p.published?"#34d39930":"#ffffff10"),cursor:"pointer",
+                            borderLeft:"3px solid "+PLT_COL[plt],
+                            display:"flex",flexDirection:"column",gap:3,transition:"all .15s"}}>
+                          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+                            <span style={{fontSize:9,fontWeight:700,
+                              color:p.published?"#34d399":"#f87171",
+                              background:p.published?"#34d39918":"#f8717115",
+                              border:"1px solid "+(p.published?"#34d39935":"#f8717130"),
+                              borderRadius:10,padding:"1px 7px"}}>
+                              {p.published?"✅ Posted":"🔴 Not Yet"}
+                            </span>
+                            <button onClick={e=>{e.stopPropagation();togglePublished(k,p.id);}}
+                              style={{fontSize:8,padding:"2px 6px",borderRadius:8,cursor:"pointer",fontWeight:700,
+                                background:p.published?"#f8717115":"#34d39915",
+                                border:"1px solid "+(p.published?"#f8717135":"#34d39935"),
+                                color:p.published?"#f87171":"#34d399"}}>
+                              {p.published?"↩":"✓"}
+                            </button>
+                          </div>
+                          <div style={{fontSize:11,color:"#ffffffc0",lineHeight:1.4,wordBreak:"break-word"}}>{p.topic}</div>
+                          {p.status&&<div style={{fontSize:9,color:sc,fontWeight:700}}>{p.status}</div>}
+                        </div>
+                      );
+                    })}
+
+                    <button onClick={()=>openNew(d,plt)}
+                      style={{marginTop:"auto",width:"100%",padding:"7px 0",background:"transparent",
+                        border:"1px dashed #ffffff18",borderRadius:6,color:"#ffffff35",
+                        cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:5}}>
+                      <span style={{fontSize:16,lineHeight:1}}>+</span>
+                      <span style={{fontSize:11,fontWeight:600}}>Post ထည့်</span>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+
+        </div>{/* end weekPlanGrid */}
+        <div style={{height:"1px",background:"linear-gradient(90deg,transparent,#ffffff25 50%,transparent)",margin:"6px 0 10px"}}/>
+        <div style={{display:"flex",gap:12,flexWrap:"wrap",alignItems:"center"}}>
+          {PLATFORMS.map(p=>(<div key={p} style={{display:"flex",alignItems:"center",gap:5}}>
+            <div style={{width:10,height:10,borderRadius:2,background:PLT_COL[p]}}/>
+            <span style={{fontSize:11,color:"#ffffff45",fontWeight:600}}>{p}</span>
+          </div>))}
+          <span style={{fontSize:10,color:"#ffffff20",marginLeft:"auto"}}>Card click = edit · + Post ထည့် · Auto-saved 💾</span>
+        </div>
+      </div>
+    );
+  };
+
+  /* ═══════════════════════════════════════════════════ */
+  const EventModal=()=>{
+    if(!selEv)return null;
+    const color=TC[selEv.type];
+    return<div className="fadeIn" onClick={()=>setSelEv(null)} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.75)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:999,padding:14,backdropFilter:"blur(4px)"}}>
+      <div className="fadeUp" onClick={e=>e.stopPropagation()} style={{background:"#161625",borderRadius:18,padding:20,maxWidth:420,width:"100%",boxShadow:`0 24px 60px #000c,0 0 0 1px ${color}28`}}>
+        {/* type badge + close */}
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:12}}>
+          <div>
+            <div style={{display:"inline-flex",alignItems:"center",gap:5,background:color+"22",borderRadius:5,padding:"3px 9px",marginBottom:8}}>
+              <div style={{width:7,height:7,borderRadius:"50%",background:color}}/><span style={{fontSize:10,fontWeight:700,color}}>{selEv.type}</span>
+            </div>
+            <h2 style={{fontSize:17,fontWeight:700,margin:"0 0 3px"}}>{selEv.title}</h2>
+            <p style={{fontSize:12,color:"#ffffff50",margin:0}}>{selEv.desc}</p>
+          </div>
+          <button onClick={()=>setSelEv(null)} className="btn" style={{background:"#ffffff12",border:"none",color:"#ffffff70",cursor:"pointer",borderRadius:"50%",width:28,height:28,fontSize:16,display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
+        </div>
+
+        {/* stats grid */}
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:7,marginBottom:14}}>
+          {[[`📅`,new Date(selEv.date).toLocaleDateString("en-US",{weekday:"short",month:"long",day:"numeric"})],
+            ["🇦🇪 Dubai",selEv.dubai],["🇺🇸 ET",selEv.et],
+            ["🇲🇲 Yangon",(()=>{
+              // Dubai=UTC+4, Yangon=UTC+6:30 → +2h30m
+              const t=selEv.dubai||"";
+              const m=t.match(/(\d+):(\d+)\s*(AM|PM)/i);
+              if(!m)return"—";
+              let h=parseInt(m[1]),mn=parseInt(m[2]),pm=m[3].toUpperCase()==="PM";
+              if(pm&&h!==12)h+=12; if(!pm&&h===12)h=0;
+              h+=2;mn+=30;if(mn>=60){h+=1;mn-=60;}if(h>=24)h-=24;
+              const ap=h>=12?"PM":"AM";const hh=h>12?h-12:h===0?12:h;
+              return`${hh}:${String(mn).padStart(2,"0")} ${ap}`;
+            })()],
+            ["⚡ Impact","HIGH"],
+            selEv.actual?["✅ Actual",selEv.actual]:null,
+            !selEv.done&&selEv.fc?["📊 Forecast",selEv.fc]:null,
+            selEv.sep?["📌","Dot Plot + SEP"]:null]
+            .filter(Boolean).map(([l,v],i)=>(<div key={i} style={{background:"#0f0f1a",borderRadius:8,padding:"8px 10px",border:"1px solid #ffffff08"}}><div style={{fontSize:9,color:"#ffffff30",marginBottom:2}}>{l}</div><div style={{fontSize:11,fontWeight:600,color:"#fff"}}>{v}</div></div>))}
+        </div>
+
+        {/* CIMM tip */}
+        {selEv.type==="CPI"&&!selEv.done&&<div style={{background:"#ff6b3510",border:"1px solid #ff6b3520",borderRadius:8,padding:9,fontSize:11,color:"#ffffff70",lineHeight:1.6,marginBottom:14}}>
+          💡 <strong style={{color:"#ff6b35"}}>CIMM:</strong> Dubai 4:30 PM မှာ data ထွက်ချင်းနဲ့ BTC reaction post တင်ပါ။
+        </div>}
+        {selEv.type==="FOMC"&&!selEv.done&&<div style={{background:"#a78bfa10",border:"1px solid #a78bfa20",borderRadius:8,padding:9,fontSize:11,color:"#ffffff70",lineHeight:1.6,marginBottom:14}}>
+          💡 <strong style={{color:"#a78bfa"}}>CIMM:</strong> Dubai 10 PM — live reaction post ရေးပါ{selEv.sep?" | Dot Plot ပါ → extra volatility":""}။
+        </div>}
+        {selEv.type==="HALVING"&&<div style={{background:"#f7931a10",border:"1px solid #f7931a20",borderRadius:8,padding:9,fontSize:11,color:"#ffffff70",lineHeight:1.6,marginBottom:14}}>
+          ⛏️ <strong style={{color:"#f7931a"}}>CIMM:</strong> Halving countdown content series ရေးပါ — countdown post series က viral ဖြစ်တတ်တယ်။
+        </div>}
+        {selEv.type==="UNLOCK"&&<div style={{background:"#e879f910",border:"1px solid #e879f920",borderRadius:8,padding:9,fontSize:11,color:"#ffffff70",lineHeight:1.6,marginBottom:14}}>
+          🔓 <strong style={{color:"#e879f9"}}>CIMM:</strong> Token unlock = potential sell pressure — market impact post တင်ပါ။
+        </div>}
+
+        {/* ✨ CREATE POST BUTTON */}
+        <button
+          onClick={()=>{setSelEv(null);setPostEv(selEv);}}
+          className="btn"
+          style={{
+            width:"100%",padding:"13px",
+            background:`linear-gradient(135deg, #1877f2 0%, #0d5abf 100%)`,
+            border:"none",borderRadius:12,
+            color:"#fff",fontWeight:700,fontSize:14,
+            cursor:"pointer",
+            display:"flex",alignItems:"center",justifyContent:"center",gap:9,
+            boxShadow:"0 4px 16px rgba(24,119,242,0.35)",
+          }}>
+          <span style={{fontSize:18}}>📝</span>
+          Create Facebook Post
+          <span style={{fontSize:12,fontWeight:400,opacity:.8}}>· auto-fills BTC price</span>
+        </button>
+
+        {/* CPI INFOGRAPHIC BUTTON */}
+        {selEv.type==="CPI"&&(<button onClick={()=>{setSelEv(null);setCpiInfEv(selEv);}} className="btn" style={{width:"100%",padding:"13px",marginTop:8,background:"linear-gradient(135deg,#ff6b35 0%,#c44d1a 100%)",border:"none",borderRadius:12,color:"#fff",fontWeight:700,fontSize:14,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:9,boxShadow:"0 4px 16px rgba(255,107,53,0.35)"}}><span style={{fontSize:18}}>⚡</span>CPI Reaction Infographic<span style={{fontSize:12,fontWeight:400,opacity:.8}}>· screenshot ready</span></button>)}
+        {["NFP","PPI","PCE","FOMC","UNLOCK"].includes(selEv.type)&&(<button onClick={()=>{setSelEv(null);setMacroInfEv(selEv);}} className="btn" style={{width:"100%",padding:"13px",marginTop:8,background:`linear-gradient(135deg,${{"NFP":"#38bdf8,#0369a1","PPI":"#fbbf24,#d97706","PCE":"#34d399,#059669","FOMC":"#a78bfa,#7c3aed","UNLOCK":"#e879f9,#a21caf"}[selEv.type]})`,border:"none",borderRadius:12,color:"#fff",fontWeight:700,fontSize:14,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:9,boxShadow:`0 4px 16px ${{"NFP":"rgba(56,189,248,0.35)","PPI":"rgba(251,191,36,0.35)","PCE":"rgba(52,211,153,0.35)","FOMC":"rgba(167,139,250,0.35)","UNLOCK":"rgba(232,121,249,0.35)"}[selEv.type]}`}}><span style={{fontSize:18}}>⚡</span>{selEv.type==="UNLOCK"?"Token Unlock Analysis":selEv.type+" Reaction Infographic"}<span style={{fontSize:12,fontWeight:400,opacity:.8}}>· screenshot ready</span></button>)}
+      </div>
+    </div>;
+  };
+
+  const DayView=()=>(
+    <div>
+      <div style={{padding:"14px 18px 8px",borderBottom:"1px solid #2a2a45"}}>
+        <div style={{fontSize:28,fontWeight:700,letterSpacing:-1}}>{D} <span style={{color:"#ffffff45",fontWeight:300}}>{ML[M]} {Y}</span></div>
+        <div style={{fontSize:13,color:"#ffffff40",marginTop:2}}>{DL[new Date(cur).getDay()]}</div>
+      </div>
+      <div style={{padding:"14px 18px"}}>
+        {getEvs(Y,M,D).length===0?<div style={{textAlign:"center",color:"#ffffff15",fontSize:14,padding:"60px 0"}}>No events</div>:getEvs(Y,M,D).map((ev,i)=>(
+          <div key={i} className="evcell fadeUp" onClick={()=>setSelEv(ev)} style={{background:TC[ev.type]+"15",border:`1px solid ${TC[ev.type]}28`,borderLeft:`4px solid ${TC[ev.type]}`,borderRadius:12,padding:"14px 16px",marginBottom:10,cursor:"pointer"}}>
+            <div style={{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8}}>
+              <div>
+                <div style={{fontSize:15,fontWeight:700}}>{IC[ev.type]} {ev.title}</div>
+                <div style={{fontSize:12,color:"#ffffff55",marginTop:3}}>{ev.desc}</div>
+                <div style={{display:"flex",gap:12,marginTop:8,fontSize:12}}><span>🇦🇪 <strong style={{color:"#fff"}}>{ev.dubai}</strong></span><span>🇺🇸 <strong style={{color:"#fff"}}>{ev.et}</strong></span></div>
+              </div>
+              <div style={{textAlign:"right"}}>
+                {ev.done&&ev.actual&&<div style={{fontSize:17,fontWeight:700,color:"#34d399"}}>✓ {ev.actual}</div>}
+                {!ev.done&&ev.fc&&<div style={{fontSize:15,fontWeight:600,color:TC[ev.type]}}>~{ev.fc}</div>}
+                {ev.hot&&<span className="hot" style={{display:"block",fontSize:10,background:"#ff6b3520",color:"#ff6b35",borderRadius:4,padding:"2px 8px",marginTop:4}}>🔥 TODAY</span>}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const WeekView=()=>{const wk=getWk();return(<div style={{height:"100%",display:"flex",flexDirection:"column"}}><div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",borderBottom:"1px solid #2a2a45",flexShrink:0}}>{wk.map((d,i)=>{const tod=isToday(d.getFullYear(),d.getMonth(),d.getDate()),evs=getEvs(d.getFullYear(),d.getMonth(),d.getDate());return<div key={i} onClick={()=>selDay(d.getFullYear(),d.getMonth(),d.getDate())} className="row" style={{padding:"7px 4px",textAlign:"center",borderRight:"1px solid #ffffff08",cursor:"pointer"}}><div style={{fontSize:9,fontWeight:600,color:"#ffffff40",textTransform:"uppercase"}}>{WD[i]}</div><div style={{fontSize:17,fontWeight:600,color:tod?"#fff":darkMode?"#ffffffcc":"#334155",background:tod?"#ef4444":"transparent",borderRadius:"50%",width:30,height:30,display:"flex",alignItems:"center",justifyContent:"center",margin:"3px auto 0"}}>{d.getDate()}</div><div style={{display:"flex",justifyContent:"center",gap:2,marginTop:3}}>{evs.slice(0,3).map((ev,ei)=><div key={ei} style={{width:4,height:4,borderRadius:"50%",background:TC[ev.type]}}/>)}</div></div>;})} </div><div style={{flex:1,overflowY:"auto",display:"grid",gridTemplateColumns:"repeat(7,1fr)"}}>{wk.map((d,i)=>{const evs=getEvs(d.getFullYear(),d.getMonth(),d.getDate());return<div key={i} style={{borderRight:`1px solid ${darkMode?"#2a2a45":"#e2e8f0"}`,padding:"5px 3px",minHeight:150}}>{evs.map((ev,ei)=><div key={ei} className="evcell" onClick={()=>setSelEv(ev)} style={{background:TC[ev.type]+"20",borderLeft:`3px solid ${TC[ev.type]}`,borderRadius:5,padding:"4px 5px",marginBottom:3,cursor:"pointer"}}><div style={{fontSize:9,fontWeight:700,color:TC[ev.type]}}>{IC[ev.type]} {ev.type}</div><div style={{fontSize:8,color:"#ffffffcc",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{ev.title}</div><div style={{fontSize:8,color:"#ffffff40"}}>{ev.dubai}</div></div>)}</div>;})} </div></div>);};
+
+  const MonthView=()=>(<div style={{height:"100%",display:"flex",flexDirection:"column"}}><div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",borderBottom:"1px solid #2a2a45",flexShrink:0}}>{WD.map(d=><div key={d} style={{padding:"8px 6px",fontSize:11,fontWeight:700,color:darkMode?"#ffffff70":"#64748b",textTransform:"uppercase",borderRight:`1px solid ${darkMode?"#2a2a45":"#e2e8f0"}`}}>{d}</div>)}</div><div style={{flex:1,display:"grid",gridTemplateColumns:"repeat(7,1fr)",gridTemplateRows:`repeat(${Math.ceil((fdo(M,Y)+dim(M,Y))/7)},1fr)`,overflow:"hidden"}}>{Array.from({length:fdo(M,Y)}).map((_,i)=><div key={`x${i}`} style={{borderRight:`1px solid ${darkMode?"#2a2a45":"#e2e8f0"}`,borderBottom:"1px solid #2a2a45",background:darkMode?"#111120":"#f8fafc"}}/>)}{Array.from({length:dim(M,Y)}).map((_,i)=>{const d=i+1,tod=isToday(Y,M,d),evs=getEvs(Y,M,d);return<div key={d} className="row" onClick={()=>selDay(Y,M,d)} style={{borderRight:`1px solid ${darkMode?"#2a2a45":"#e2e8f0"}`,borderBottom:"1px solid #2a2a45",padding:"5px 6px",cursor:"pointer",overflow:"hidden"}}><div style={{fontSize:15,fontWeight:tod?700:400,color:tod?"#fff":darkMode?"#ffffffcc":"#334155",background:tod?"#ef4444":"transparent",borderRadius:"50%",width:26,height:26,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:3}}>{d}</div><BtcTag y={Y} m={M} d={d}/>{evs.map((ev,ei)=><div key={ei} className="evcell" onClick={e=>{e.stopPropagation();setSelEv(ev);}} style={{fontSize:12,fontWeight:700,background:TC[ev.type]+"30",borderLeft:`3px solid ${TC[ev.type]}`,borderRadius:5,padding:"3px 8px",marginBottom:2,color:darkMode?"#fff":"#1e293b",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",cursor:"pointer"}}>{IC[ev.type]} {ev.type}{ev.hot?" 🔥":""}{ev.done&&ev.actual?" ✓"+ev.actual:""}</div>)}</div>;})} </div></div>);
+
+  const YearView=()=>(<div style={{padding:12,display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:10}}>{ML.map((mn,mi)=>{const mevs=events.filter(e=>{const d=new Date(e.date);return d.getFullYear()===Y&&d.getMonth()===mi});return<div key={mi} style={{background:"#12121f",borderRadius:10,padding:10,border:"1px solid #ffffff0a"}}><div style={{fontSize:11,fontWeight:700,color:"#ffffffcc",marginBottom:5}}>{mn}</div><div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",marginBottom:2}}>{DS.map((d,i)=><div key={i} style={{textAlign:"center",fontSize:7,color:"#ffffff25"}}>{d}</div>)}</div><div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:1}}>{Array.from({length:fdo(mi,Y)}).map((_,i)=><div key={`x${i}`}/>)}{Array.from({length:dim(mi,Y)}).map((_,i)=>{const d=i+1,tod=isToday(Y,mi,d),evs=getEvs(Y,mi,d);return<div key={d} onClick={()=>selDay(Y,mi,d)} className="mcday" style={{textAlign:"center",fontSize:7,padding:2,borderRadius:"50%",cursor:"pointer",background:tod?"#ef4444":evs.length>0?TC[evs[0].type]+"30":"transparent",color:tod?"#fff":evs.length>0?TC[evs[0].type]:"#ffffff40",fontWeight:tod||evs.length>0?700:400}}>{d}</div>;})} </div>{mevs.length>0&&<div style={{marginTop:4,display:"flex",flexWrap:"wrap",gap:2}}>{mevs.slice(0,4).map((ev,ei)=><div key={ei} style={{fontSize:7,background:TC[ev.type]+"22",color:TC[ev.type],borderRadius:2,padding:"1px 3px",fontWeight:600}}>{ev.type}</div>)}{mevs.length>4&&<div style={{fontSize:7,color:"#ffffff25"}}>+{mevs.length-4}</div>}</div>}</div>;})} </div>);
+
+  return(
+    <div id="app-root" style={{height:"100vh",display:"flex",flexDirection:"column",background:"#0f0f1a",color:"#fff",fontFamily:"-apple-system,'SF Pro Display','Helvetica Neue',sans-serif",overflow:"hidden"}}>
+      <div className="topbar" style={{display:"flex",alignItems:"center",padding:"7px 12px",borderBottom:"1px solid #2a2a45",gap:6,flexShrink:0,flexWrap:"wrap"}}>
+
+
+        {/* ── BRAND LOGO ── */}
+        <div style={{display:"flex",alignItems:"center",gap:8,marginRight:4}}>
+          <div style={{position:"relative",width:32,height:32,borderRadius:"50%",padding:2,background:"linear-gradient(135deg,#f7931a,#ff6b35,#a855f7)",flexShrink:0,boxShadow:"0 0 10px #f7931a50"}}>
+            <img src="data:image/jpeg;base64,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" alt="logo" style={{width:"100%",height:"100%",borderRadius:"50%",objectFit:"cover",display:"block"}}/>
+            <div style={{position:"absolute",bottom:1,right:1,width:8,height:8,borderRadius:"50%",background:"#22c55e",border:"2px solid #0f0f1a"}}/>
+          </div>
+          <div className="topbar-brand-text" style={{lineHeight:1.25}}>
+            <div style={{fontWeight:900,fontSize:16,letterSpacing:.3,color:"#fff"}}>Crypto Insider <span style={{color:"#f7931a"}}>MM</span></div>
+            <div style={{fontSize:11,color:"#ffffff35",letterSpacing:1.5,textTransform:"uppercase"}}>@cimm_1</div>
+          </div>
+        </div>
+        <div className="topbar-nav" style={{display:"flex",gap:4,alignItems:"center"}}>
+        <div className="topbar-nav" style={{display:"flex",gap:4,alignItems:"center"}}>
+          <button className="btn" onClick={()=>nav(-1)} style={{background:"#ffffff10",border:"none",color:"#fff",cursor:"pointer",borderRadius:6,width:32,height:32,fontSize:20}}>‹</button>
+          <button className="btn" onClick={()=>nav(1)}  style={{background:"#ffffff10",border:"none",color:"#fff",cursor:"pointer",borderRadius:6,width:32,height:32,fontSize:20}}>›</button>
+          <button className="btn" onClick={()=>{setCur(new Date(today));setMm(today.getMonth());setMy(today.getFullYear());}} style={{background:"#ffffff10",border:"none",color:"#fff",cursor:"pointer",borderRadius:6,padding:"5px 13px",fontSize:14,fontWeight:600}}>Today</button>
+        </div>
+        </div>
+        <span style={{fontSize:18,fontWeight:700,flex:1,letterSpacing:"-0.3px"}}>{titleStr()}</span>
+        <button onClick={fetchPrices} disabled={loading} className="btn topbar-refresh" style={{padding:"4px 10px",background:"#ffffff08",border:"1px solid #ffffff12",borderRadius:7,color:loading?"#ffffff30":"#ffffff70",fontWeight:600,fontSize:13,cursor:"pointer",display:"flex",alignItems:"center",gap:4}}>
+          <span className={loading?"spin":""}style={{fontSize:14}}>⟳</span>{loading?"...":"Refresh"}
+        </button>
+        <button onClick={()=>setShowBtc(b=>!b)} className="btn topbar-btc" style={{padding:"4px 9px",background:showBtc?"#f7931a18":"#ffffff08",border:`1px solid ${showBtc?"#f7931a38":"transparent"}`,borderRadius:7,color:showBtc?"#f7931a":"#ffffff40",fontWeight:700,fontSize:13,cursor:"pointer"}}>₿ {showBtc?"ON":"OFF"}</button>
+        <button onClick={()=>setDarkMode(d=>!d)} className="btn topbar-theme" title="Light/Dark Theme"
+          style={{padding:"5px 10px",background:darkMode?"#ffffff10":"#f7931a20",border:"1px solid "+(darkMode?"#ffffff15":"#f7931a40"),borderRadius:7,color:darkMode?"#ffffff70":"#f7931a",fontWeight:700,fontSize:13,cursor:"pointer"}}>
+          {darkMode?"🌙":"☀️"}
+        </button>
+        <button onClick={()=>setShowAlarmModal(true)} className="btn topbar-alarm" title="Price Alarm"
+          style={{padding:"5px 10px",background:priceAlarm?"#ef444418":"#ffffff08",border:"1px solid "+(priceAlarm?"#ef444440":"#ffffff12"),borderRadius:7,color:priceAlarm?"#ef4444":"#ffffff60",fontWeight:700,fontSize:13,cursor:"pointer"}}>
+          🔔{priceAlarm?" ON":""}
+        </button>
+        {fng&&(()=>{
+          const v=fng.val;
+          const fc=v>=75?"#22c55e":v>=55?"#86efac":v>=45?"#fbbf24":v>=25?"#f97316":"#ef4444";
+          const emoji=v>=75?"🤑":v>=55?"😊":v>=45?"😐":v>=25?"😨":"😱";
+          return<div className="topbar-fng" title={"Fear & Greed: "+fng.label} style={{display:"flex",alignItems:"center",gap:5,background:fc+"18",border:"1px solid "+fc+"35",borderRadius:7,padding:"4px 9px",cursor:"default"}}>
+            <span style={{fontSize:15}}>{emoji}</span>
+            <div style={{lineHeight:1}}>
+              <div style={{fontSize:13,fontWeight:700,color:fc}}>{v}</div>
+              <div style={{fontSize:10,color:"#ffffff35",letterSpacing:1}}>F&G</div>
+            </div>
+          </div>;
+        })()}
+
+
+        <div className="topbar-tabs" style={{display:"flex",background:"#ffffff0e",borderRadius:7,padding:2,gap:1}}>
+          {["Day","Week","Month","Year","Plan"].map(v=>(<button key={v} className="btn" onClick={()=>setView(v.toLowerCase())} style={{padding:"4px 9px",borderRadius:5,border:"none",cursor:"pointer",fontSize:13,fontWeight:600,background:view===v.toLowerCase()?"#ffffff22":"transparent",color:view===v.toLowerCase()?"#fff":"#ffffff65"}}>{v}</button>))}
+        </div>
+      </div>
+
+      <Ticker prices={prices} onCoinClick={setSelCoin}/>
+
+      {isToday(2026,2,11)&&(<div className="hot" style={{background:"#ff6b3512",borderBottom:"1px solid #ff6b3525",padding:"5px 14px",fontSize:11,color:"#ff6b35",display:"flex",alignItems:"center",gap:8,flexShrink:0}}>
+        🔥 <strong>TODAY — CPI Data!</strong> Dubai 4:30 PM · Forecast ~2.5% · <span style={{cursor:"pointer",textDecoration:"underline"}} onClick={()=>setPostEv(BASE_EVENTS.find(e=>e.id==="cpi-mar"))}>Create Post →</span>
+      </div>)}
+
+      <div className="main-layout" style={{display:"flex",flex:1,overflow:"hidden",position:"relative"}}>
+        {sideOpen&&<div onClick={()=>setSideOpen(false)} style={{position:"absolute",inset:0,background:"#00000060",zIndex:10}}/>}
+        <div className={sideOpen?"sidebar mob-open":"sidebar"} style={{position:sideOpen?"absolute":"relative",zIndex:sideOpen?11:1,height:"100%",display:"flex"}}><Sidebar/></div>
+        <div style={{flex:1,overflowY:"auto"}}>
+          {view==="day"  &&<DayView/>}
+          {view==="week" &&<WeekView/>}
+          {view==="month"&&<MonthView/>}
+          {view==="year" &&<YearView/>}
+          {view==="plan" &&<WeekPlanView/>}
+        </div>
+      </div>
+
+      <EventModal/>
+      {selCoin&&<CoinChartModal coin={selCoin} prices={prices} onClose={()=>setSelCoin(null)}/>}
+      <BtcAlertBanner
+        alert={btcAlert}
+        onDismiss={()=>{setAlertDismissed(true);setBtcAlert(null);}}
+        onPost={()=>{setAlertPostModal(btcAlert);setBtcAlert(null);}}
+      />
+      {postEv&&<PostModal ev={postEv} btcLive={btcLive} onClose={()=>setPostEv(null)}/>}
+      {cpiInfEv&&<CPIInfModal ev={cpiInfEv} btcLive={btcLive} onClose={()=>setCpiInfEv(null)}/>}
+      {macroInfEv&&<MacroInfModal ev={macroInfEv} btcLive={btcLive} onClose={()=>setMacroInfEv(null)}/>}
+      {alertPostModal&&<AlertPostModal alert={alertPostModal} onClose={()=>setAlertPostModal(null)}/>}
+      {showContent&&<ContentTrackerModal notes={contentNotes} setNotes={setContentNotes} onClose={()=>setShowContent(false)}/>}
+      {/* ── PRICE ALARM MODAL ── */}
+      {showAlarmModal&&<PriceAlarmModal prices={prices} alarm={priceAlarm} onSet={a=>{setPriceAlarm(a);setAlarmTriggered(null);}} onClose={()=>setShowAlarmModal(false)}/>}
+      {/* ── ALARM TRIGGERED ── */}
+      {alarmTriggered&&<AlarmTriggeredPopup alarm={alarmTriggered} onClose={()=>{setAlarmTriggered(null);setPriceAlarm(null);}}/>}
+      {/* ── EVENT REMINDER ── */}
+      {reminder&&<ReminderPopup reminder={reminder} onClose={()=>setReminder(null)}/>}
+      {/* ── MOBILE BOTTOM BAR ── */}
+            <div id="mob-bar" style={{display:"none",position:"fixed",bottom:0,left:0,right:0,
+        background:darkMode?"#09090f":"#ffffff",
+        borderTop:`1px solid ${darkMode?"#2a2a45":"#e2e8f0"}`,
+        padding:"4px 6px 8px",gap:2,zIndex:900,alignItems:"center",flexDirection:"column"}}>
+        <style>{`@media(max-width:768px){#mob-bar{display:flex!important;}#app-root{padding-bottom:72px;}}`}</style>
+        {/* View tabs row */}
+        <div style={{display:"flex",gap:2,width:"100%"}}>
+          {["Day","Week","Month","Year","Plan"].map(v=>(
+            <button key={v} onClick={()=>setView(v.toLowerCase())}
+              style={{flex:1,padding:"5px 2px",borderRadius:7,border:"none",cursor:"pointer",
+                fontSize:11,fontWeight:700,
+                background:view===v.toLowerCase()?(darkMode?"#f7931a22":"#f7931a18"):(darkMode?"#ffffff08":"#f1f5f9"),
+                color:view===v.toLowerCase()?"#f7931a":(darkMode?"#ffffff60":"#64748b")}}>
+              {v}
+            </button>
+          ))}
+        </div>
+        {/* Action row */}
+        <div style={{display:"flex",gap:2,width:"100%"}}>
+          <button onClick={()=>nav(-1)}
+            style={{flex:1,padding:"5px 2px",borderRadius:7,border:"none",
+              background:darkMode?"#ffffff08":"#f1f5f9",color:darkMode?"#ffffffaa":"#334155",
+              fontSize:16,fontWeight:700,cursor:"pointer"}}>‹</button>
+          <button onClick={()=>{setCur(new Date(today));setMm(today.getMonth());setMy(today.getFullYear());}}
+            style={{flex:2,padding:"5px 4px",borderRadius:7,border:"none",
+              background:darkMode?"#ffffff08":"#f1f5f9",color:darkMode?"#ffffffaa":"#334155",
+              fontSize:11,fontWeight:700,cursor:"pointer"}}>Today</button>
+          <button onClick={()=>nav(1)}
+            style={{flex:1,padding:"5px 2px",borderRadius:7,border:"none",
+              background:darkMode?"#ffffff08":"#f1f5f9",color:darkMode?"#ffffffaa":"#334155",
+              fontSize:16,fontWeight:700,cursor:"pointer"}}>›</button>
+          <button onClick={fetchPrices} disabled={loading}
+            style={{flex:1,padding:"5px 2px",borderRadius:7,border:"none",
+              background:darkMode?"#ffffff08":"#f1f5f9",color:darkMode?"#ffffffaa":"#334155",
+              fontSize:11,fontWeight:700,cursor:"pointer"}}>
+            <span className={loading?"spin":""}>{loading?"…":"⟳"}</span>
+          </button>
+          <button onClick={()=>setDarkMode(d=>!d)}
+            style={{flex:1,padding:"5px 2px",borderRadius:7,border:"none",
+              background:darkMode?"#ffffff08":"#f1f5f9",color:darkMode?"#ffffffaa":"#334155",
+              fontSize:14,cursor:"pointer"}}>{darkMode?"🌙":"☀️"}</button>
+          <button onClick={()=>setShowAlarmModal(true)}
+            style={{flex:1,padding:"5px 2px",borderRadius:7,border:"none",
+              background:priceAlarm?(darkMode?"#ef444418":"#fee2e2"):(darkMode?"#ffffff08":"#f1f5f9"),
+              color:priceAlarm?"#ef4444":(darkMode?"#ffffffaa":"#334155"),
+              fontSize:14,cursor:"pointer"}}>🔔</button>
+          <button onClick={()=>setSideOpen(o=>!o)}
+            style={{flex:1,padding:"5px 2px",borderRadius:7,border:"none",
+              background:sideOpen?(darkMode?"#f7931a18":"#fff7ed"):(darkMode?"#ffffff08":"#f1f5f9"),
+              color:sideOpen?"#f7931a":(darkMode?"#ffffffaa":"#334155"),
+              fontSize:14,cursor:"pointer"}}>☰</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
